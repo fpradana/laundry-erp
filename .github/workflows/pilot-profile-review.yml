@@ -1,0 +1,47 @@
+name: RC110 restricted pilot review
+on:
+  push:
+    branches: ['review/cp38-cp40-rc110']
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tools/preflight.cjs --manifest
+      - name: Restricted pilot and CLI lifecycle
+        run: node qa/pilot-profile-lifecycle.cjs .
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Restricted pilot cashier/operator/owner browser acceptance
+        run: python qa/restricted-pilot-browser110.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restricted-pilot-browser-${{ github.sha }}
+          path: uat-results/
+          retention-days: 7

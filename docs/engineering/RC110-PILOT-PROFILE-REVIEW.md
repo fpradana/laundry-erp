@@ -1,0 +1,2 @@
+# RC110 CP38–40 review branch
+Evidence-only branch, not a new product candidate. Parent d37a225041aebe3b22b20f15d6bdc84da1c3d06a; original RC110 manifest and runtime files remain unchanged and no package job runs here. Additional QA scripts and dedicated review workflow test an unapproved synthetic profile (16 core features plus accounting and enterprise_dashboard to support P07; 30 features disabled). No live data, automatic approval, or release package promotion. Original RC110 candidate remains authoritative.
