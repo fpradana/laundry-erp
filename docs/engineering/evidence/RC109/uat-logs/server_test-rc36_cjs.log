@@ -1,0 +1,6 @@
+PASS optional bank import validates scope, dates and atomic duplicate rejection
+PASS exact signed candidate, ambiguous choices, duplicate match and explicit release
+PASS statement drift visible, tenant and viewer isolation
+PASS loyalty rate snapshots only affect new orders; defaults, version and tenant isolation
+RC36 HTTP 4/4 PASS
+

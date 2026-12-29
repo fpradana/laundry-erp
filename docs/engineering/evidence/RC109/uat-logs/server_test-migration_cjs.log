@@ -1,0 +1,6 @@
+PASS dry run identifies ambiguous customer outlet
+PASS ambiguous customer blocks apply
+PASS master imported atomically; financial history excluded
+PASS repeat import rejected
+4/4 migration scenarios passed
+

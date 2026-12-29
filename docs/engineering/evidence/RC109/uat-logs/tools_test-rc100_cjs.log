@@ -1,0 +1,3 @@
+PASS backup cannot write into reserved source sidecar names even when absent
+PASS source fingerprint rejects non-file launchers and symlinks (symlink check on non-Windows)
+

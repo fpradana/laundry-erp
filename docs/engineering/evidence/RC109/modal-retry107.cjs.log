@@ -1,0 +1,4 @@
+PASS distinguish ambiguous POST response from definite validation rejection and GET transport errors
+PASS unknown result blocks changed data and retries identical payload with the same key; confirmed save only once
+PASS unkeyed ambiguous action blocked, rejection clears success feedback, confirmed save with failed refresh distinguished
+MODAL RETRY 3/3 PASS

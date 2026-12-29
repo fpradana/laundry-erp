@@ -1,0 +1,3 @@
+PASS booking grant and feature rechecked after transaction lock, before replay or write
+PASS fresh order detail reflects latest payment and applies tenant, session and financial permissions
+

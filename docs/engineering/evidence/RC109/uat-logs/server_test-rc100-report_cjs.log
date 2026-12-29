@@ -1,0 +1,3 @@
+PASS receivable totals, separate payment/refund sums, excluded settled/incomplete orders, outlet and tenant isolation, revoked permission
+RC100_REPORT {"tenantOrders":4000,"otherTenantOrders":100,"returnedRows":1000,"requests":20,"concurrency":4,"medianMs":122.88,"p95Ms":193.3,"maxMs":202.1,"maxBytes":249001,"node":"v24.24.0","platform":"linux"}
+

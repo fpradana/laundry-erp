@@ -1,0 +1,3 @@
+PASS RC28 upgrade preserves receipts, payments, prior permissions; new tables available
+RC33 UPGRADE 1/1 PASS
+

@@ -1,0 +1,3 @@
+PASS recovery rejects pre-existing WAL, SHM and journal sidecars without changing them
+PASS non-file and missing database rejected; clean snapshot still works
+

@@ -1,0 +1,3 @@
+PASS synthetic fresh install, populated backup, upgrade copy and verified restore; source sessions preserved
+PASS upgrade-copy refuses clean assessment for operational drift without modifying source
+

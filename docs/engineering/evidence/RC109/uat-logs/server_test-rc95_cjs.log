@@ -1,0 +1,6 @@
+PASS PO lifecycle mismatch detected; cancellation, receipt and supplier pay denied atomically
+PASS reversal pair discrepancy detected without editing history
+PASS login denies old credential changed just before write lock
+PASS password change denied if session revoked at lock; ordinary change still works
+PASS admin reset rejects changed target and revoked owner; authorized retry succeeds
+

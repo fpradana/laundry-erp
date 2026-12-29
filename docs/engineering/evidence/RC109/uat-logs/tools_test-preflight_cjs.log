@@ -1,0 +1,4 @@
+PASS runtime version bounds
+PASS manifest version, traversal, duplicate and tamper checks
+PASS missing database never created by preflight
+

@@ -1,0 +1,4 @@
+PASS one GET observes a coherent SQLite snapshot; next GET observes committed payment
+PASS failed GET releases read transaction; valid next write succeeds
+PASS exact safe amount; oversized report fails closed without changing source journals
+READ SNAPSHOT & FINANCIAL AGGREGATE 3/3 PASS

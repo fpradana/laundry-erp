@@ -1,0 +1,3 @@
+PASS RC20 upgrade preserves active ledger, legacy cutoff and permissions; rewards default off
+RC24 UPGRADE 1/1 PASS
+

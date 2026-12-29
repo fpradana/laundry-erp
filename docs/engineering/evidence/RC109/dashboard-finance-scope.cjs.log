@@ -1,0 +1,4 @@
+PASS unique manifest count, legacy compatibility, scoped outlet selection and validation
+PASS exact report outlet selection, tenant isolation, permission and malformed filters
+PASS safe nominal boundaries; unsafe combined gross rejected and operational roles unaffected
+DASHBOARD FINANCE SCOPE 3/3 PASS

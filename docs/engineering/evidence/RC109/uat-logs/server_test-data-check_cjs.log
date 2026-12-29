@@ -1,0 +1,5 @@
+PASS consistent ledger passes all nine checks
+PASS tampered stock detected and report does not repair
+PASS negative wallet and overpayment reported
+DATA CHECK 3/3 PASS
+

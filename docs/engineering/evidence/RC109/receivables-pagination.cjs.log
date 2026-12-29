@@ -1,0 +1,4 @@
+PASS complete keyset traversal matches legacy, exact balances, date ties and scoped rows
+PASS validation, search, foreign cursor isolation, revoked permissions, unauthenticated request
+PASS bounded response volume and read integrity
+RC102_REPORT {"tenantOrders":4000,"otherTenantOrders":100,"legacyRows":1000,"pageRows":30,"requestsPerMode":20,"concurrency":4,"legacy":{"maxBytes":249001,"p95Ms":468.29},"bounded":{"maxBytes":7542,"p95Ms":821.4},"node":"v24.24.0","platform":"linux"}

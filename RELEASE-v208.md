@@ -1,0 +1,2 @@
+# RC108 local development draft — NOT APPROVED
+CP25 implementation and VM checks only. Partial UAT interrupted by execution timeout; no full regression, browser, Windows or independent acceptance claim. CP26–29 remain open. No production use. Historical RC107 evidence remains historical. Pending records are tab-session scoped; closing the tab clears them. The digest is not encryption. A changed payload or stale version can require manual reconciliation; no automatic discard. Cross-tab and real HTTP scope tests remain required.

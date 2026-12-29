@@ -1,0 +1,4 @@
+PASS corrupted load and overcapacity block completion atomically
+PASS duplicate active batch detected and blocks completion
+PASS delivery collision and wrong stage detected; repaired fixture completes normally
+

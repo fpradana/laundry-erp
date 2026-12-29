@@ -1,0 +1,5 @@
+PASS exact pre/equal/post completion allocations, scope isolation and exception parity on 1233 synthetic orders
+PASS fixed projection query count and source rows materialized only for authorized outlet
+RC106_LEDGER {"full":{"queries":11,"rows":7275,"orders":1213,"ms":181.07},"scoped":{"queries":11,"rows":1273,"orders":12,"ms":14.34}}
+PASS other outlet unrepresentable amount cannot break the permitted report; permission revocation
+LEDGER SCOPE VOLUME 3/3 PASS

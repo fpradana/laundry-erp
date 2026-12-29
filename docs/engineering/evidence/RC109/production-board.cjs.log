@@ -1,0 +1,4 @@
+PASS six active lanes, bounded 20 rows, earliest due, exact focused traversal; completed accessible separately
+PASS scoped search, outlet/tenant permissions, financial redaction, malformed filters and authentication
+PASS revoked order permission blocks next board read
+PRODUCTION BOARD 3/3 PASS

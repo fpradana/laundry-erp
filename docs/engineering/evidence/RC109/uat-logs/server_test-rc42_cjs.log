@@ -1,0 +1,5 @@
+PASS statement void is owner-only, immutable and requires release of active match
+PASS statement history is scoped, and replacement can use a new reference without changing journals
+PASS strict shift policy rejects uncovered assignments and protects future tasks
+RC42 HTTP 3/3 PASS
+

@@ -1,0 +1,6 @@
+PASS live WAL snapshot includes committed data
+PASS no overwrite existing file or source
+PASS restoration into new file revokes sessions and portal grants
+PASS invalid source rejected without destination
+RECOVERY 4/4 PASS
+

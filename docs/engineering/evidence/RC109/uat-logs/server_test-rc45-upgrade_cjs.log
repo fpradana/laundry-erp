@@ -1,0 +1,3 @@
+PASS RC42 upgrade preserves payments, permission, statement match and loyalty rates; strict policy defaults off
+RC45 UPGRADE 1/1 PASS
+

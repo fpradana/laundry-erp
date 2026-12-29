@@ -1,6 +1,6 @@
 {
   "name": "laundry-erp-local",
-  "version": "1.0.0-rc.107",
+  "version": "1.0.0-rc.109",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
