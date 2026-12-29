@@ -142,3 +142,9 @@ button.stage-chip106:hover,button.stage-chip106:focus-visible{border-color:#2457
  .dashboard-stages106 .stage-chip106 b{font-size:18px}
  .dashboard-stages106 .stage-chip106 small{font-size:11px}
 }
+
+/* POS long-form: body scrolls independently; transaction actions always remain inside the dialog. */
+dialog.pos-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog.pos-dialog #modal-form{display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden}
+dialog.pos-dialog .modalbody110{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+dialog.pos-dialog .modalfoot{position:static;flex:0 0 auto;margin-top:8px;padding:10px 0 0}

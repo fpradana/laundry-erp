@@ -90,6 +90,8 @@ jobs:
         run: python qa/transaction-feedback107.py
       - name: Committed lost response across same-tab reload
         run: python qa/transaction-reload109.py
+      - name: POS reconciliation footer geometry desktop and mobile
+        run: python qa/transaction-reload110.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
