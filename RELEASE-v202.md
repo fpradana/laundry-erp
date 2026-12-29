@@ -6,3 +6,4 @@ Synthetic-only candidate. CP07–CP09:
 - Local automated 75/75, core 6/6, concurrency/recovery 4/4, receivables 3/3 labeled cases; full keyset traversal matches all legacy rows over 4,100 seeded orders. Browser and Windows remain NOT_RUN for this source until CI verifies.
 - RC101 three-job CI passed at commit 04d6236eaa860a91d334dfc546760dbc2616d576, run 52455568166. Historical evidence only.
 - No real data, production deployment or release authorization. Main remains RC100.
+- CP09a packaging revision: first Windows hosted preflight failed due to checkout byte mismatch on a skill Markdown file. Enforce committed bytes through .gitattributes; no relaxed manifest check, runtime change or fingerprint change. Windows verification rerun pending.

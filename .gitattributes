@@ -1,0 +1,2 @@
+# Release manifests are byte-exact on every platform; preserve the committed bytes.
+* -text

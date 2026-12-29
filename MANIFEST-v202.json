@@ -37,6 +37,11 @@
       "bytes": 1438
     },
     {
+      "path": ".gitattributes",
+      "sha256": "331243adafc70f5bc5d2b8dec680ce5185e304b444e7ef86984c6d1f17e23716",
+      "bytes": 92
+    },
+    {
       "path": ".github/workflows/validation.yml",
       "sha256": "0f9a5d3efa15ad90a7bef81a7a8dab097a7236b71310c5743ee303263f237f41",
       "bytes": 4579
@@ -4718,8 +4723,8 @@
     },
     {
       "path": "RELEASE-v202.md",
-      "sha256": "51b0c73f0f21cbf103bc77957ef8a12f0eeb71a4437d88090a7295cca68624e4",
-      "bytes": 1577
+      "sha256": "f6940c91f7f5ff7a97691f34a9346ada18ba27ca46f74d37038d1171d222c48c",
+      "bytes": 1848
     },
     {
       "path": "RESOURCE-API-v055.md",
@@ -4883,8 +4888,8 @@
     },
     {
       "path": "docs/engineering/HANDOFF.md",
-      "sha256": "d85cc6890b2e2267904a4af54732bc5195f356920ba2ea354d6dc2267efc27c2",
-      "bytes": 3854
+      "sha256": "315b63b30046dcc3472f6284e3e3dfc3e47eaac9329ef927026b0f3076189ecb",
+      "bytes": 4252
     },
     {
       "path": "docs/engineering/RISK_REGISTER.md",
