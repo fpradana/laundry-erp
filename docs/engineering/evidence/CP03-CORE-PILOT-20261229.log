@@ -1,0 +1,7 @@
+PASS P02 cashier order receipt, authoritative price, exact idempotent replay
+PASS P01/P03 tenant/outlet ACL, financial redaction, role and CSRF denial
+PASS P05 partial payment replay, stale version and overpayment rejected
+PASS P03/P04 stages, required QC, failed QC rewash and passed checklist
+PASS P05/P06 unpaid handover denial then refund, settle and final handover
+PASS P07 exact reconciliation, single completion, audit, DB integrity
+CORE PILOT 6/6 PASS
