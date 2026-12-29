@@ -28,6 +28,8 @@ jobs:
         run: node qa/core-pilot-http.cjs
       - name: Cross-process payment and recovery rehearsal
         run: node qa/financial-concurrency-recovery.cjs
+      - name: Paginated receivables scope and volume
+        run: node qa/receivables-pagination.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -56,6 +58,8 @@ jobs:
         run: node tools/uat.cjs --browser --handover
       - name: Cashier responsive acceptance (360–1440px)
         run: python qa/pos-responsive.py
+      - name: Receivables paging, search and responsive acceptance
+        run: python qa/receivables-responsive.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -63,9 +67,42 @@ jobs:
           path: uat-results/
           retention-days: 7
           if-no-files-found: warn
+  windows-ops:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Windows local preflight command
+        shell: cmd
+        run: CHECK_LOCAL.cmd --manifest
+      - name: Windows SQLite migration and recovery
+        shell: pwsh
+        run: |
+          foreach ($script in @('server/test-migration.cjs','server/test-upgrade.cjs','server/test-recovery.cjs','server/test-rc80-recovery.cjs')) {
+            node $script
+            if ($LASTEXITCODE -ne 0) { throw "Failed: $script" }
+          }
+      - name: Windows synthetic upgrade copy
+        shell: pwsh
+        run: |
+          $source = Join-Path $env:RUNNER_TEMP 'laundry-synthetic.sqlite'
+          $copy = Join-Path $env:RUNNER_TEMP 'laundry-upgrade.sqlite'
+          node tools/demo-seed.cjs $source
+          if ($LASTEXITCODE -ne 0) { throw 'Synthetic seed failed' }
+          $before = (Get-FileHash $source -Algorithm SHA256).Hash
+          node tools/upgrade-copy.cjs $source $copy
+          if ($LASTEXITCODE -ne 0) { throw 'Upgrade copy failed' }
+          if ((Get-FileHash $source -Algorithm SHA256).Hash -ne $before) { throw 'Source changed' }
+          node tools/preflight.cjs --db $copy
+          if ($LASTEXITCODE -ne 0) { throw 'Copy verification failed' }
   package:
     runs-on: ubuntu-24.04
-    needs: [automated, browser]
+    needs: [automated, browser, windows-ops]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4

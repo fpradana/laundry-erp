@@ -1,3 +1,7 @@
+# RC102 — bounded receivables and cross-platform candidate
+
+See RELEASE-v202.md, CHANGELOG-v202.md, GAP-REGISTER-v202.md and ACCEPTANCE-v202.json. Synthetic-only; production remains BLOCKED.
+
 # RC101 — cashier responsive candidate
 
 See RELEASE-v201.md, CHANGELOG-v201.md, GAP-REGISTER-v201.md and ACCEPTANCE-v201.json. Synthetic-only; production remains BLOCKED.

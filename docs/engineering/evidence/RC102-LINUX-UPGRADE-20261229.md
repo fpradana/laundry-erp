@@ -1,0 +1,2 @@
+# Local Linux RC102 synthetic upgrade-copy rehearsal
+Node 24.24.0; new isolated synthetic database with 45 orders. Ran demo-seed, upgrade-copy to a new destination, compared SHA256 of the source before/after, then preflight --db on the copy. All exited zero; source hash unchanged. Copy structural integrity ok, one tenant, 45 orders; business, source, posted and operational audits ok; requiresManualPromotion:true. No Windows or physical installation claim.

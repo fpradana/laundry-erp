@@ -1,4 +1,4 @@
-# Laundry ERP — CP01–CP06 candidate handoff | 29 December 2026
+# Laundry ERP — CP01–CP09 candidate handoff | 29 December 2026
 Repository: fpradana/laundry-erp (public as explicitly approved by founder). Branch: work/cp01-cp03-release-foundation. Main baseline 9cd880f88e92255a93079fba116ddb9ad26a8c2b. RC100 original snapshot preserved on main; RC101 source fingerprint is new.
 - CP01: exact 1,145-file RC100 import, verified 1,144 manifest entries; shared Universal AI Kit seven files + supporting docs/license hashes match. Added contract and GitHub Actions synthetic regression/browser workflow. Not deployed.
 - CP02: PRD, six-checkpoint roadmap and prioritized risk register; scope proposed, not pilot authorization.
@@ -10,3 +10,7 @@ Repository: fpradana/laundry-erp (public as explicitly approved by founder). Bra
 - CP05: RC101 targeted POS mobile refinement based on prior actual 390px screenshot. CSS plus scoped markup only, compact metrics and filters; 75/75 local suites and 10/10 extra rehearsal checks PASS. Fresh browser viewport test added; RC101 visual evidence pending CI.
 - CP06: versioned release note, manifest and source-bound pending acceptance; CI source ZIP package gate checks archive and extracted manifest. Candidate only; not Windows installer.
 - Next: fresh RC101 CI browser and package evidence, inspect screenshots, remediate if necessary; independent finance/security, representative workload, Windows/device and synthetic UAT remain pending.
+
+- CP07: RC102 scoped keyset receivables API (30 default/100 max); legacy array endpoint retained. Exact integer balance and outlet/tenant policy preserved. 4,100 synthetic orders, complete traversal equals legacy; malformed limit/cursor, search, foreign cursor, revoked accounting permission and unauthenticated checks PASS. 20 concurrent-wave requests per mode: max response 249001 vs 7542 bytes (30 rows), local p95 84.91 vs 71.65 ms; timing machine-specific.
+- CP08: web consumes bounded API and uses server search/paging; fixed newest-first, live pages not a snapshot. Browser task and viewport check added, pending RC102 CI.
+- CP09: Windows virtual preflight/migration/recovery/upgrade-copy job added as package prerequisite. Local equivalent copy rehearsal PASS on Linux; not Windows evidence. RC101 all three jobs PASS, see RC101-GITHUB-20261229.md. RC102 local 75+6+4+3 checks PASS; manifest and remote CI still to verify. All seven human gates unresolved; no production deployment.
