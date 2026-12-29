@@ -6,12 +6,44 @@ const select=(t,table)=>all(`SELECT * FROM ${table} WHERE tenant=?`,t),enabled=(
 function row(u,table,id){const x=get(`SELECT * FROM ${table} WHERE tenant=? AND id=?`,u.tenant,id);must(x,'Dokumen tidak ditemukan',404);branch(u,x.outlet);return x}
 const date=x=>{must(typeof x==='string'&&Number.isFinite(Date.parse(x)),'Tanggal tidak valid');return new Date(x).toISOString()};const method=x=>{must(['Tunai','Transfer','QRIS (manual)'].includes(x),'Metode tidak valid');return x},money=x=>x==='Tunai'?'cash':x==='Transfer'?'bank':x==='QRIS (manual)'?'qris':null;
 function payable(t,p){const total=get("SELECT COALESCE(SUM(value),0) n FROM stock_moves WHERE tenant=? AND kind='receipt' AND ref=?",t,p.id).n,paid=get('SELECT COALESCE(SUM(amount),0) n FROM supplier_payments WHERE tenant=? AND po=?',t,p.id).n;return {...p,total,paid,balance:total-paid}}
-function ledger(t){let entries=[],exceptions=[];const add=(id,outlet,at,description,debit,credit,amount)=>{if(!Object.hasOwn(accounts,debit)||!Object.hasOwn(accounts,credit)||debit===credit||!Number.isSafeInteger(amount)||amount<0||typeof at!=='string'||!Number.isFinite(Date.parse(at))){exceptions.push({outlet,id,reason:'Jurnal sumber tidak valid; periksa akun, nominal atau tanggal'});return}if(amount>0)entries.push({id,outlet,at,description,debit,credit,amount})};const os=select(t,'orders'),om=new Map(os.map(x=>[x.id,x])),meta=new Map(select(t,'order_commercial').map(x=>[x.order_id,x])),cm=new Map(select(t,'customers').map(x=>[x.id,x])),completed=new Map();for(const e of select(t,'outbox'))if(e.topic==='order.stage_changed'){const p=JSON.parse(e.payload);if(p.stage==='Selesai'&&!completed.has(p.id))completed.set(p.id,e.at)}
-for(const o of os)if(o.stage==='Selesai'){const at=completed.get(o.id);if(!at){exceptions.push({outlet:o.outlet,id:o.id,reason:'Tanggal penyelesaian tidak tersedia'});continue}const tax=meta.get(o.id)?.tax||0;add('sale:'+o.id,o.outlet,at,'Pendapatan jasa','ar','sales',o.total-tax);add('tax:'+o.id,o.outlet,at,'Pajak','ar','tax',tax);const before=get('SELECT COALESCE(SUM(amount),0) n FROM payments WHERE tenant=? AND order_id=? AND at<=?',t,o.id,at).n-get('SELECT COALESCE(SUM(amount),0) n FROM refunds WHERE tenant=? AND order_id=? AND at<=?',t,o.id,at).n;add('allocate:'+o.id,o.outlet,at,'Alokasi uang muka','advance','ar',before)}
-for(const [table,refund] of [['payments',false],['refunds',true]])for(const p of select(t,table)){const o=om.get(p.order_id),at=completed.get(o.id),other=at&&p.at>at?'ar':'advance',m=p.method==='Deposit'?'wallet':money(p.method);add(table+':'+p.id,o.outlet,p.at,refund?'Refund':'Pembayaran',refund?other:m,refund?m:other,p.amount)}
-for(const w of select(t,'wallet_entries'))if(['topup','withdraw'].includes(w.kind)){const m=money(w.method);add('wallet:'+w.id,cm.get(w.customer).outlet,w.at,'Mutasi deposit',w.amount>0?m:'wallet',w.amount>0?'wallet':m,Math.abs(w.amount))}
-const posting={'receipt':['inventory','ap'],'consume':['materials','inventory'],'transfer-out':['transit','inventory'],'transfer-in':['inventory','transit'],'adjust-in':['inventory','capital'],'adjust-out':['stockloss','inventory'],'count-in':['inventory','stockloss'],'count-out':['stockloss','inventory']};for(const s of select(t,'stock_moves')){const a=posting[s.kind];if(a)add('stock:'+s.id,s.outlet,s.at,s.kind,...a,Math.abs(s.value));else exceptions.push({outlet:s.outlet,id:s.id,reason:'Jenis mutasi belum dipetakan'})}
-for(const p of select(t,'supplier_payments'))add('supplier:'+p.id,p.outlet,p.at,'Pembayaran pemasok','ap',money(p.method),p.amount);for(const p of select(t,'payroll_runs'))if(p.status==='paid')add('payroll:'+p.id,p.outlet,p.paid_at,'Payroll (net)','payroll',money(p.method),p.net);for(const j of select(t,'manual_journals'))add('manual:'+j.id,j.outlet,j.at,j.description,j.debit,j.credit,j.amount);return {entries:entries.sort((a,b)=>a.at.localeCompare(b.at)||a.id.localeCompare(b.id)),exceptions}}
+// Scope source reads before materializing monetary data. Unscoped internal callers retain tenant-wide projection.
+function ledger(t,selection={}){
+ const source=(table,relation='')=>{
+  if(!selection.outlet&&!selection.userId)return select(t,table);
+  const join=relation==='order'?' JOIN orders o ON o.tenant=x.tenant AND o.id=x.order_id':relation==='customer'?' JOIN customers o ON o.tenant=x.tenant AND o.id=x.customer':'';
+  const alias=relation?'o':'x';let where=' WHERE x.tenant=?',args=[t];
+  if(selection.outlet){where+=' AND '+alias+'.outlet=?';args.push(selection.outlet)}
+  if(selection.userId){where+=' AND EXISTS(SELECT 1 FROM user_outlets a WHERE a.tenant='+alias+'.tenant AND a.outlet='+alias+'.outlet AND a.user_id=?)';args.push(selection.userId)}
+  return all('SELECT x.* FROM '+table+' x'+join+where,...args);
+ };
+ let entries=[],exceptions=[];
+ const add=(id,outlet,at,description,debit,credit,amount)=>{if(!Object.hasOwn(accounts,debit)||!Object.hasOwn(accounts,credit)||debit===credit||!Number.isSafeInteger(amount)||amount<0||typeof at!=='string'||!Number.isFinite(Date.parse(at))){exceptions.push({outlet,id,reason:'Jurnal sumber tidak valid; periksa akun, nominal atau tanggal'});return}if(amount>0)entries.push({id,outlet,at,description,debit,credit,amount})};
+ const os=source('orders'),om=new Map(os.map(x=>[x.id,x])),meta=new Map(source('order_commercial','order').map(x=>[x.order_id,x])),cm=new Map(source('customers').map(x=>[x.id,x])),completed=new Map();
+ // Match first completion in the existing tenant/topic/time index order.
+ // Only scoped order IDs enter the map; unrelated event payloads are never returned to clients.
+ for(const e of all("SELECT payload,at FROM outbox WHERE tenant=? AND topic='order.stage_changed' ORDER BY at,rowid",t)){const p=JSON.parse(e.payload);if(p.stage==='Selesai'&&om.has(p.id)&&!completed.has(p.id))completed.set(p.id,e.at)}
+ const payments=source('payments','order'),refunds=source('refunds','order'),allocated=new Map();
+ for(const [rows,sign] of [[payments,1n],[refunds,-1n]])for(const p of rows){
+  const at=completed.get(p.order_id);if(at&&p.at<=at)allocated.set(p.order_id,(allocated.get(p.order_id)||0n)+sign*BigInt(p.amount));
+ }
+ for(const o of os)if(o.stage==='Selesai'){
+  const at=completed.get(o.id);if(!at){exceptions.push({outlet:o.outlet,id:o.id,reason:'Tanggal penyelesaian tidak tersedia'});continue}
+  const tax=meta.get(o.id)?.tax||0;add('sale:'+o.id,o.outlet,at,'Pendapatan jasa','ar','sales',o.total-tax);add('tax:'+o.id,o.outlet,at,'Pajak','ar','tax',tax);
+  const before=allocated.get(o.id)||0n,max=BigInt(Number.MAX_SAFE_INTEGER);must(before>=-max&&before<=max,'Alokasi uang muka melebihi batas nominal aman',409);
+  add('allocate:'+o.id,o.outlet,at,'Alokasi uang muka','advance','ar',Number(before));
+ }
+ for(const [table,rows,refund] of [['payments',payments,false],['refunds',refunds,true]])for(const p of rows){
+  const o=om.get(p.order_id),at=completed.get(o.id),other=at&&p.at>at?'ar':'advance',m=p.method==='Deposit'?'wallet':money(p.method);
+  add(table+':'+p.id,o.outlet,p.at,refund?'Refund':'Pembayaran',refund?other:m,refund?m:other,p.amount);
+ }
+ for(const w of source('wallet_entries','customer'))if(['topup','withdraw'].includes(w.kind)){const m=money(w.method);add('wallet:'+w.id,cm.get(w.customer).outlet,w.at,'Mutasi deposit',w.amount>0?m:'wallet',w.amount>0?'wallet':m,Math.abs(w.amount))}
+ const posting={'receipt':['inventory','ap'],'consume':['materials','inventory'],'transfer-out':['transit','inventory'],'transfer-in':['inventory','transit'],'adjust-in':['inventory','capital'],'adjust-out':['stockloss','inventory'],'count-in':['inventory','stockloss'],'count-out':['inventory','stockloss']};
+ for(const s of source('stock_moves')){const a=posting[s.kind];if(a)add('stock:'+s.id,s.outlet,s.at,s.kind,...a,Math.abs(s.value));else exceptions.push({outlet:s.outlet,id:s.id,reason:'Jenis mutasi belum dipetakan'})}
+ for(const p of source('supplier_payments'))add('supplier:'+p.id,p.outlet,p.at,'Pembayaran pemasok','ap',money(p.method),p.amount);
+ for(const p of source('payroll_runs'))if(p.status==='paid')add('payroll:'+p.id,p.outlet,p.paid_at,'Payroll (net)','payroll',money(p.method),p.net);
+ for(const j of source('manual_journals'))add('manual:'+j.id,j.outlet,j.at,j.description,j.debit,j.credit,j.amount);
+ return {entries:entries.sort((a,b)=>a.at.localeCompare(b.at)||a.id.localeCompare(b.id)),exceptions}
+}
 // Aggregate exactly before converting to JSON numbers. Never display rounded IDR totals.
 function balances(entries){
   const max=BigInt(Number.MAX_SAFE_INTEGER);
@@ -65,7 +97,7 @@ function receivablesPage(u,params){
 }
 function read(u,p,params){if(p==='/api/finance/receivables-page')return receivablesPage(u,params);const k=p.split('/').at(-1),f=specs[k];if(!f)return;perm(u,f);const t=u.tenant;if(k==='employees')return scope(u,select(t,'employees')).map(({salary,...x})=>({...x,...(u.role==='Owner'||get("SELECT 1 FROM permissions WHERE tenant=? AND role=? AND feature='payroll' AND access<>'none'",t,u.role)&&get("SELECT enabled FROM features WHERE tenant=? AND feature='payroll'",t)?.enabled?{salary}:{})}));if(k==='productivity'){const shifts=scope(u,select(t,'employee_shifts')).filter(x=>x.status==='done');return scope(u,select(t,'employees')).map(e=>{const xs=shifts.filter(x=>x.employee===e.id);return {id:e.id,outlet:e.outlet,name:e.name,completed:xs.length,minutes:xs.reduce((n,x)=>n+Math.floor((Date.parse(x.check_out)-Date.parse(x.check_in))/60000),0),lateMinutes:xs.reduce((n,x)=>n+Math.max(0,Math.floor((Date.parse(x.check_in)-Date.parse(x.start))/60000)),0)}})}if(k==='costing')return scope(u,select(t,'batch_costs')).map(x=>{const load=get('SELECT load FROM batches WHERE tenant=? AND id=?',t,x.batch).load;return {...x,kg:load/1000,perKg:Math.round(x.total*1000/load)}});const tables={shifts:'employee_shifts',payroll:'payroll_runs',costing:'batch_costs',treasury:'cash_shifts'};if(tables[k])return scope(u,select(t,tables[k]));if(k==='payables')return scope(u,select(t,'purchase_orders')).map(p=>payable(t,p)).filter(p=>p.total>0);if(k==='receivables')return receivables(u);
 let selected='';if(k==='reports'){must([...params.keys()].every(x=>x==='outlet')&&params.getAll('outlet').length<=1,'Filter laporan tidak valid');selected=params.get('outlet')||'';if(selected)branch(u,selected)}
-const l=ledger(t),entries=scope(u,l.entries).filter(x=>!selected||x.outlet===selected),exceptions=scope(u,l.exceptions).filter(x=>!selected||x.outlet===selected);return k==='journals'?{accounts,entries,exceptions}:{...balances(entries),exceptions}}
+const {entries,exceptions}=ledger(t,{outlet:selected,userId:u.role==='Owner'?null:u.id});return k==='journals'?{accounts,entries,exceptions}:{...balances(entries),exceptions}}
 function authorize(u,p,b){if(!p.startsWith('/api/finance/'))return false;const k=p.split('/').at(-1),f=actions[k];if(!f)return false;perm(u,f,true);for(const d of deps[f]||[])enabled(u,d);const refs={shift:['employees',b.employee],'shift-status':['employee_shifts',b.id],'payroll-create':['employees',b.employee],'payroll-status':['payroll_runs',b.id],cost:['batches',b.batch],'supplier-pay':['purchase_orders',b.po],'cash-close':['cash_shifts',b.id]};if(refs[k])row(u,...refs[k]);else branch(u,b.outlet);if(k==='employee'&&b.salary!==0)perm(u,'payroll',true);return true}
 const shifts=(t,e,p)=>all('SELECT * FROM employee_shifts WHERE tenant=? AND employee=? AND substr(start,1,7)=? ORDER BY id',t,e,p),unlocked=(t,e,p)=>must(!get("SELECT 1 FROM payroll_runs WHERE tenant=? AND employee=? AND period=? AND status IN('approved','paid')",t,e,p),'Periode payroll terkunci');
 function write(u,p,b){const k=p.split('/').at(-1),t=u.tenant,id=uuid();let target=id,result={id};if(k==='employee')run('INSERT INTO employees VALUES(?,?,?,?,?,?)',t,id,b.outlet,str(b.name),str(b.position),int(b.salary));

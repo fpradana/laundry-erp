@@ -38,6 +38,8 @@ jobs:
         run: node qa/production-board.cjs
       - name: Scoped dashboard and financial report integrity
         run: node qa/dashboard-finance-scope.cjs
+      - name: Ledger scope, projection parity and query volume
+        run: node qa/ledger-scope-volume.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -72,6 +74,10 @@ jobs:
         run: python qa/production-responsive.py
       - name: Dashboard and financial report browser scope and responsive checks
         run: python qa/dashboard-finance-responsive.py
+      - name: Compact dashboard and report geometry
+        run: python qa/dashboard-finance-responsive106.py
+      - name: Cashier operator owner end-to-end handover
+        run: python qa/core-browser-106.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

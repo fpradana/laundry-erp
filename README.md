@@ -1,3 +1,7 @@
+# RC106 — scoped financial projection and handover
+
+See RELEASE-v206.md, CHANGELOG-v206.md, GAP-REGISTER-v206.md, ACCEPTANCE-v206.json and docs/engineering/RELEASE-ACCEPTANCE-RUNBOOK.md. Synthetic-only; production remains BLOCKED.
+
 # RC105 — scoped dashboard and financial reports
 
 See RELEASE-v205.md, CHANGELOG-v205.md, GAP-REGISTER-v205.md, ACCEPTANCE-v205.json and docs/engineering/RELEASE-ACCEPTANCE-RUNBOOK.md. Synthetic-only; production remains BLOCKED.

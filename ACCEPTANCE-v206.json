@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0-rc.106",
+  "sourceFingerprint": "ffd3751b9b1dbfa1d6e1f9d631e519100f95b533601bd4d0733907473db95a83",
+  "scopeMode": "synthetic-only",
+  "scopeStatus": "PROPOSED_NOT_APPROVED",
+  "featureCount": 48,
+  "technical": {
+    "version": "1.0.0-rc.106",
+    "sourceFingerprint": "ffd3751b9b1dbfa1d6e1f9d631e519100f95b533601bd4d0733907473db95a83",
+    "automated": 75,
+    "expected": 75,
+    "browser": "NOT_RUN",
+    "technicalGate": "BLOCKED",
+    "blockers": [
+      "Browser smoke not passed"
+    ],
+    "releaseApproved": false,
+    "manualOutstanding": [
+      "Visual and accessibility review",
+      "Windows installation and upgrade rehearsal",
+      "Security review and load test",
+      "Accounting and feature-scope acceptance",
+      "Pilot UAT with synthetic data"
+    ]
+  },
+  "checks": [
+    {
+      "id": "scope",
+      "title": "Explicit approved pilot scope and restrictions",
+      "status": "PENDING",
+      "minimumEvidence": "Signed scope record identifying synthetic-only features, operator responsibilities and excluded external integrations."
+    },
+    {
+      "id": "browser_visual",
+      "title": "Desktop/mobile browser, accessibility and visual acceptance",
+      "status": "PENDING",
+      "minimumEvidence": "Actual screen evidence, keyboard navigation and issue disposition."
+    },
+    {
+      "id": "windows_ops",
+      "title": "Windows install/upgrade and operational recovery",
+      "status": "PENDING",
+      "minimumEvidence": "Clean installation, upgrade copy, verified restore, peripheral checks if in scope."
+    },
+    {
+      "id": "security",
+      "title": "Independent security assessment",
+      "status": "PENDING",
+      "minimumEvidence": "Role/tenant matrix and findings disposition for the approved scope."
+    },
+    {
+      "id": "financial",
+      "title": "Independent finance acceptance",
+      "status": "PENDING",
+      "minimumEvidence": "Accounting, refund, reconciliation and recovery review; explicitly disable unsupported flows."
+    },
+    {
+      "id": "workload",
+      "title": "Representative disk-backed workload",
+      "status": "PENDING",
+      "minimumEvidence": "Read/write/recovery results with realistic history and agreed limits."
+    },
+    {
+      "id": "pilot",
+      "title": "Synthetic workflow UAT",
+      "status": "PENDING",
+      "minimumEvidence": "Operator task-by-task results and unresolved defects."
+    }
+  ],
+  "assessment": "BLOCKED",
+  "releaseApproved": false,
+  "realDataAllowed": false
+}

@@ -31,3 +31,8 @@ Repository: fpradana/laundry-erp (public as explicitly approved by founder). Bra
 - CP16: unique server-side manifest KPI, exact completed gross, permission-based gross query skip, validated scoped dashboard-summary API. Legacy dashboard preserved.
 - CP17: dashboard outlet filter/refresh, stage drilldown, scoped all-date report and localized account categories, responsive layout. No new financial posting policy.
 - CP18: RC105 baseline 75/75 plus 24 additional synthetic checks PASS locally. Browser scope/viewport tests submitted to CI; fresh hosted results pending. Source-projection report construction remains unbounded. Seven human gates unresolved, no merge/deploy.
+
+- RC105 final hosted run 52459856908 all four jobs PASS; visual review evidence/RC105-GITHUB-20261229.md.
+- CP19: core HTTP pilot rerun; new actual cashier/operator/owner browser workflow with partial payment, QC rewash, unpaid denial then paid handover, scoped income verification; hosted verification pending.
+- CP20: financial projection SQL source scope before JS reads; fixed source query count, exact BigInt allocation, same 30 journal entries on demo seed compared directly with RC105 (23→11 queries). Volume fixture 1,233 orders; exact pre/equal/post completion allocation, source isolation, unsafe foreign-outlet fixture and revoked permission PASS 3/3. 12 scoped orders vs 1,213 tenant-wide, 1,273 vs 7,275 rows materialized. Event scan remains tenant-wide, projection all-date. Compact dashboard stage-first layout for phone.
+- CP21: RC106 local full regression 75+27 PASS, manifest and new hosted candidate; fresh CI pending. No human gate approved, no main merge/deploy.
