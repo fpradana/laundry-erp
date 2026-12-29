@@ -1,0 +1,61 @@
+name: Synthetic validation
+on:
+  push:
+    branches: [main, 'work/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: laundry-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  automated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact package preflight
+        run: node tools/preflight.cjs --manifest
+      - name: Automated synthetic regression
+        run: node tools/uat.cjs
+      - name: Core pilot rehearsal
+        run: node qa/core-pilot-http.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-regression-${{ github.sha }}
+          path: uat-results/
+          retention-days: 7
+          if-no-files-found: warn
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser QA dependencies
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Source-bound automated and browser evidence
+        run: node tools/uat.cjs --browser --handover
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-handover-${{ github.sha }}
+          path: uat-results/
+          retention-days: 7
+          if-no-files-found: warn

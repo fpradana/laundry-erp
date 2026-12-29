@@ -1,0 +1,11 @@
+# RC100 provenance
+- Original archive: Laundry_ERP_v1.00_RC100.zip, 2,017,027 bytes.
+- SHA-256: ed353442192412f9547a14efa82ef03e8e45aeb313843cee7667ada2ed9e6ec1.
+- Exact imported tree: 5352726e1533af84042b1e1202b2a2a6daf56edf, 1,145 files.
+- Main import commit: 9cd880f88e92255a93079fba116ddb9ad26a8c2b.
+- Source fingerprint: c3b168f93d5265cc151856cd1b4247c0971bc53b8397fd41456d23712bfb7866 (197 runtime source paths).
+- Manifest 1,144/1,144 PASS. Private repository; bootstrap commit is not historic RC history.
+- Recovery BF08-B (26 Dec): demo 45 orders, 18 customers, three outlets; six captures and zero foreign key violations. Historical 75 PASS / 1 browser NOT_RUN.
+- Fresh repeat (29 Dec, Linux Node v24.24.0): 75/75 automated PASS, before/after source fingerprint identical. Browser attempted separately, Chromium executable missing; environment BLOCKED, not product PASS.
+- Pattern-based filename and common key/token check found no apparent credentials; not an exhaustive secret scan. Synthetic credentials are test fixtures.
+- Universal AI Kit: 7 skill files and five supporting docs/licenses verified by upstream blob hashes, not runtime token-saving claims.
