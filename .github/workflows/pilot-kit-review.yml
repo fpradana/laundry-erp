@@ -1,0 +1,23 @@
+name: RC110 pilot handoff kit
+on:
+  push:
+    branches: ['review/cp41-cp42-rc110']
+permissions:
+  contents: read
+jobs:
+  handoff:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exercise isolated pilot kit
+        run: node qa/pilot-kit/test-pilot.cjs .
