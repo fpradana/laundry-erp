@@ -1,0 +1,25 @@
+name: RC110 restricted pilot volume review
+on:
+  push:
+    branches: ['review/cp43-cp45-rc110']
+permissions:
+  contents: read
+jobs:
+  restricted-load:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      REVIEW_ROOT: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tools/preflight.cjs --manifest
+      - run: node qa/restricted-workload.cjs
