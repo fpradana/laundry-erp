@@ -1,0 +1,9 @@
+# RC86–RC90 — portal lifecycle, statement consistency and scoped retrieval
+
+Baseline RC85. Provisional feature freeze remains; no schema or feature registry changes.
+
+- RC86: reviewed web source for CSV/download/export flows. Only statement CSV import was identified in the active web application; no new export function added. Export parity and requirements remain open.
+- RC87: public portal now associates view results with the current access epoch and refresh ticket. Closing access clears the display and invalidates old responses; a stale success or failure cannot replace a newer grant's view. Booking blocks duplicate submissions and refresh while pending; an already-pending refresh is invalidated on submit. After a successful booking with failed history refresh, keep the form disabled and explicitly acknowledge the booking; use the refresh action instead. Detached responses do not trigger another view. Non-JSON responses receive a generic HTTP status message. No browser acceptance claimed; an interrupted or unknown-outcome booking still requires checking history before re-submission.
+- RC88: statement row drift now includes mismatches between imported amount/day and matched journal, and active matches on voided rows. This aligns more closely with operational audit but does not replace it or repair financial history.
+- RC89: staff portal list queries scope by tenant/outlet in SQL before ORDER BY and LIMIT 200, with deterministic tie ordering. Removed unnecessary order/customer downloads for staff portal views where no action needs them; customer display lookup uses a map. Editable workflows may still fetch full order history. No latency/load improvement quantified.
+- RC90: added two non-browser suites (five scenarios), including a 500-grant synthetic scope fixture, statement drift fixtures and simulated portal UI lifecycle tests. Full UAT evidence is separate.

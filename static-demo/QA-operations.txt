@@ -1,0 +1,37 @@
+PASS additive migration preserves original order
+PASS valid batch total and reservation
+PASS reject duplicate order
+PASS reject cross outlet
+PASS reject wrong stage
+PASS reject maintenance machine
+PASS reject overload without mutation
+PASS reject incorrect known weight
+PASS manual weight for piece items
+PASS machine reservation
+PASS order reservation across machines
+PASS manual advance blocked during batch
+PASS finish before start blocked
+PASS batch finish advances all orders once
+PASS planned cancel releases reservation
+PASS running cancellation blocked
+PASS changed order stage prevents partial completion
+PASS operator assignment
+PASS cross outlet operator rejected
+PASS unique numeric tags & Code39 bars
+PASS invalid barcode rejected
+PASS tag issue needs notes
+PASS tag issue resolution and packing
+PASS QC requires explicit pass
+PASS failed inspection requires note
+PASS failed inspection cannot bypass via new inspection
+PASS rewash returns to Cuci and allows new QC
+PASS unpacked label blocks QC and final handover
+PASS QC disabled permits basic workflow
+PASS pickup blocks advancement until proof
+PASS duplicate trip rejected
+PASS invalid trip stage rejected
+PASS invalid past schedule rejected
+PASS delivery requires full payment and completes order
+PASS delivery blocks unpacked label
+PASS cancel trip requires reason and releases hold
+36/36 PASS operations domain

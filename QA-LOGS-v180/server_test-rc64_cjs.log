@@ -1,0 +1,7 @@
+PASS active reconciliation drift on ledger-off database blocks verified restore without modifying source
+PASS valid active batch passes; stage/load mismatch detected; audit does not repair
+PASS permission change from second connection at transaction boundary denies replay and new mutation
+RC64 operational and RBAC 3/3 PASS
+
+(node:12177) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

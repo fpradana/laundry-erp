@@ -1,0 +1,31 @@
+PASS migration preserves unknown values and old moves
+PASS new stock and opening ledger
+PASS duplicate SKU per outlet rejected
+PASS inconsistent SKU unit rejected
+PASS stock invalid precision rejected
+PASS weighted average stock issue
+PASS stock cannot go negative
+PASS unknown value remains unknown until valuation correction
+PASS zero stock has zero residual value
+PASS transfer draft no stock impact
+PASS transfer ship receive conservation
+PASS transfer double receive and cancel in transit rejected
+PASS transfer different item or outlet rejected
+PASS transfer rechecks current stock before ship
+PASS opname negative variance posts once
+PASS opname rejects stale snapshot
+PASS opname zero variance does not post movement
+PASS duplicate opname rejected
+PASS PO validation outlet and supplier
+PASS PO cannot receive before approval
+PASS PO partial then full receiving
+PASS PO invalid second line leaves all stock unchanged
+PASS PO receipt rounding totals exact
+PASS PO cannot cancel after partial receipt
+PASS batch materials post actual costs
+PASS material invalid second line does not mutate
+PASS material cross-outlet blocked
+PASS maintenance prevents active batch conflict
+PASS maintenance blocks production and restores on completion
+PASS maintenance duplicate and premature completion rejected
+30/30 PASS resource domain

@@ -1,0 +1,9 @@
+PASS receipt sequence, persistence and idempotent create
+PASS planning off by default, validates time and stale updates
+PASS campaign dependency and snapshot counts
+PASS payout requires resolved claim and confirmation, posts journal exactly once
+PASS tenant, viewer and revoked permission guards
+RC11 HTTP 5/5 PASS
+
+(node:34102) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

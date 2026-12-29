@@ -1,0 +1,8 @@
+# RC11 local testing guide
+Extract to a new folder and keep RC6. Use the already installed Node >=22.13 and Python Playwright/Chromium. In PowerShell: ` .\RUN_UAT.cmd --browser ` (without surrounding spaces). Runner creates an isolated synthetic database; sends no messages or payments. ZIP latest `uat-results/<run>` folder. New browser cases check receipt display, compact Kanban, no duplicate order search and the planning/campaign workspaces. Test actual payout, draft creation and schedule forms manually with synthetic data; HTTP tests cover backend.
+
+For existing data, stop the old server for cutover, preserve verified backups, run `node tools/upgrade-copy.cjs SOURCE NEW_COPY`, review stable receipt backfill and integrity before manual promotion. Never overwrite existing DB. See RELEASE-v106.md for demo instructions (use a new demo filename).
+
+API endpoints under `/api/workflow/`: GET `plans`, `campaigns`, `payouts`; POST `plan` (order,start,end,note,expected nullable updated timestamp), `plan-remove` (order,expected), `campaign` (outlet,segment,name,message), `payout` (claim,amount,method cash/bank,reference,confirmed true). POST requires existing CSRF/idempotency handling. Payout is only a record of external payment already made. See CHANGELOG-v111.md for limitations. The receipt field is additive to staff order response; legacy IDs remain stable.
+
+Gate BLOCKED until RC11 browser test passes. All requested tests passing does not constitute release approval. Full automatic ledger, period close, compensation correction, capacity scheduling, marketing consent/referral/loyalty, security/load, visual review and pilot UAT remain unfinished.

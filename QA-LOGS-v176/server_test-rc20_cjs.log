@@ -1,0 +1,11 @@
+PASS ledger opt-in requires owner review and rejects stale preview
+PASS automatic payment and completion postings atomic and idempotent
+PASS period close refuses today and duplicate; detects backdated source without posting
+PASS source drift blocks mutation and is visible to owner without changing posted history
+PASS machine slot overlap and stale plan detected
+PASS referral rejects existing orders, self and cycle; no reward posted
+PASS tenant and role isolation including preview and mutation
+RC20 HTTP 7/7 PASS
+
+(node:7839) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

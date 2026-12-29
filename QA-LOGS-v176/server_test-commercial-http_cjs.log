@@ -1,0 +1,24 @@
+PASS master and commercial profile
+PASS discount tax computed server side
+PASS disabled discount rejected
+PASS topup retry and overdraft
+PASS wallet redemption atomically records payment
+PASS refund cannot exceed originating payment method
+PASS cancel sets zero balance and closes order
+PASS voucher validity and quota
+PASS cancel returns voucher quota
+PASS earn loyalty once when complete
+PASS redeem points and restore on cancellation
+PASS credit limit enforced before creation
+PASS credit order handover and invoice
+PASS invoice partial payment and idempotent allocation
+PASS invoice settlement awards points once and frees exposure
+PASS tenant isolation of commercial resources
+PASS feature flags protect active balances
+PASS non-owner feature permissions default deny and revoke replay
+PASS outlet isolation and global voucher privilege
+PASS database foreign keys and transaction consistency
+20/20 commercial HTTP scenarios passed
+
+(node:7392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

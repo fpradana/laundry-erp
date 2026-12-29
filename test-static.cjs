@@ -1,0 +1,1 @@
+const {spawnSync}=require('node:child_process');const path=require('node:path');for(const f of ['domain','operations','resources','commercial','workforce','accounting','enterprise','modules']){const r=spawnSync(process.execPath,['test-'+f+'.js'],{cwd:path.join(__dirname,'static-demo'),stdio:'inherit'});if(r.status!==0)process.exit(r.status||1)}

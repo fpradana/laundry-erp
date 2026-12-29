@@ -1,0 +1,97 @@
+PASS dashboard renders
+PASS render route dashboard
+PASS render route orders
+PASS render route production
+PASS render route batches
+PASS render route tags
+PASS render route quality
+PASS render route delivery
+PASS render route customers
+PASS render route loyalty
+PASS render route marketing
+PASS render route corporate
+PASS render route deposits
+PASS render route invoices
+PASS render route inventory
+PASS render route transfers
+PASS render route counts
+PASS render route materials
+PASS render route suppliers
+PASS render route procurement
+PASS render route assets
+PASS render route maintenance
+PASS render route employees
+PASS render route shifts
+PASS render route payroll
+PASS render route productivity
+PASS render route finance
+PASS render route accounting
+PASS render route payables
+PASS render route receivables
+PASS render route statements
+PASS render route cashshift
+PASS render route costing
+PASS render route reports
+PASS render route services
+PASS render route features
+PASS render route audit
+PASS render route settings
+PASS render route network
+PASS render route franchise
+PASS render route central
+PASS render route users
+PASS render route approvals
+PASS essential leaves core only
+PASS hidden deep link redirects
+PASS enable procurement dependencies
+PASS disable inventory cascades
+PASS core cannot be disabled
+PASS module data preserved across presets
+PASS flag configuration persisted
+PASS workflow advance persists
+PASS inactive workflow cannot advance
+PASS audit generated
+53/53 PASS (mock DOM; no browser visual validation)
+PASS order filters and pagination
+PASS dashboard replaces decorative hero
+PASS cancelled orders excluded from late count
+56/56 PASS total (mock DOM; no browser visual validation)
+PASS granular POS config persisted independently of module presets
+PASS granular config renders
+58/58 PASS final (mock DOM; no browser visual validation)
+PASS production list mode and SLA
+PASS fresh demo historical label and dispatch visible
+PASS active batch prevents disabling module and dependency
+PASS ops state survives feature toggle and persistence
+62/62 PASS final v0.15 (mock DOM; no browser visual validation)
+PASS inventory migration retains demo stock and unknown valuation
+PASS transfer locks dependency and persists stock conservation
+PASS PO route renders actual progress and legacy read-only
+PASS opname draft blocks module off
+PASS materials cost tracks unknown balance without inventing price
+PASS maintenance locks asset dependency
+68/68 PASS final v0.20 (mock DOM; no browser visual validation)
+PASS CRM search and segment workspace
+PASS voucher form fields and POS flags
+PASS deposit ledger cash report and feature lock
+PASS corporate billing UI, credit module lock and invoice consistency
+PASS old commercial registers remain readable and not activated
+73/73 PASS final v0.25 (mock DOM; no browser visual validation)
+PASS employee workspace search and existing data
+PASS shift workflow and feature dependency lock
+PASS payroll workflow and expense report integration
+PASS costing uses final batch and locks dependencies during draft
+PASS legacy payroll and shifts remain read-only
+78/78 PASS final v0.30 (mock DOM; no browser visual validation)
+PASS accounting journal and source exceptions render
+PASS financial statement tabs render and balance
+PASS AP payment appears in unified finance and locks until settled
+PASS cash shift prevents disabling accounting; closing persists
+82/82 PASS final v0.35 (mock DOM; no browser visual validation)
+PASS bank reconciliation renders snapshot
+83/83 PASS final v0.35 with bank snapshot (mock DOM; no browser visual validation)
+PASS network and franchise render configured master data
+PASS non-owner dashboard scoped and legacy route redirected
+PASS central order lock blocks legacy advance and feature toggle
+PASS policy integrates purchase action and feature lock
+87/87 PASS final v0.40 (mock DOM; no browser visual validation)

@@ -1,0 +1,201 @@
+{
+  "version": "1.0.0-rc.14",
+  "started": "2026-12-14T16:30:48.989Z",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "steps": [
+    {
+      "name": "server_test-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-commercial-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-resources-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-resource-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-migration_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-finance-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-finance-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-enterprise-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-enterprise-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-portal-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-portal-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "test-static_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-premium-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "web_test-premium_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-security-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-recovery_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-data-check_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-advanced-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-advanced-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-readiness-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-readiness-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-release-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-release-data_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "tools_test-release-gate_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc6_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "tools_test-demo-seed_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc6-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc11_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc11-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "web_test-rc14_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "browser",
+      "status": "NOT_RUN",
+      "reason": "Run with --browser after installing Playwright Chromium"
+    }
+  ],
+  "finished": "2026-12-14T16:31:02.624Z",
+  "status": "PASS_REQUESTED_CHECKS"
+}

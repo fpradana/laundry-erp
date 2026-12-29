@@ -1,0 +1,5 @@
+PASS booking grant and feature rechecked after transaction lock, before replay or write
+PASS fresh order detail reflects latest payment and applies tenant, session and financial permissions
+
+(node:15760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

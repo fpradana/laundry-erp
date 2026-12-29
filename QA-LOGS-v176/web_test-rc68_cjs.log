@@ -1,0 +1,4 @@
+PASS independent field errors and accessible descriptions
+PASS stale navigation errors cannot replace newer workspace or log it out
+PASS stale session response cannot replace latest session
+

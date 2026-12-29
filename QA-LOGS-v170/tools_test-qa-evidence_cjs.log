@@ -1,0 +1,3 @@
+PASS evidence inventory remains blocked without browser
+PASS changed log fingerprint, missing log, duplicate and traversal step rejection
+

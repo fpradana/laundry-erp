@@ -1,0 +1,4 @@
+PASS plan lock display
+PASS planning date validation boundaries
+PASS source markup checks (not browser interaction)
+

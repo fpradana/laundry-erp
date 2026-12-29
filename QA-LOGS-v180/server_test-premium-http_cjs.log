@@ -1,0 +1,13 @@
+PASS premium script served under strict CSP
+PASS received order metadata edits preserve commercial amounts
+PASS metadata edit idempotent retry
+PASS stale edit rejected
+PASS invalid priority and past due rejected
+PASS tenant boundary enforced
+PASS viewer cannot edit
+PASS edit rejected after production starts
+PASS audit and source financial data unchanged
+PREMIUM HTTP 9/9 PASS
+
+(node:11663) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

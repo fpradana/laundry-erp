@@ -1,0 +1,5 @@
+PASS recovery rejects pre-existing WAL, SHM and journal sidecars without changing them
+PASS non-file and missing database rejected; clean snapshot still works
+
+(node:34646) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

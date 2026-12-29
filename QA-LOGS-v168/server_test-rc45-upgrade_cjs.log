@@ -1,0 +1,5 @@
+PASS RC42 upgrade preserves payments, permission, statement match and loyalty rates; strict policy defaults off
+RC45 UPGRADE 1/1 PASS
+
+(node:76757) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

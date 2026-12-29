@@ -1,0 +1,32 @@
+PASS manual price and deposit preview
+PASS voucher price deferred to server
+PASS mixed promotion rejected
+PASS invalid points increment rejected
+PASS deposit overflow rejected
+PASS negative tax rejected
+PASS outlet and overdue filter
+PASS customer name filter
+PASS grouped navigation preserves all authorized routes
+PASS escaped workspace name and route labels
+PREMIUM UI 10/10 PASS (pure functions, not browser)
+PASS laundry stage labels have unique visual treatments
+PASS stage chip text escaped and icon decorative
+PASS laundry icon navigation preserves authorized routes
+PASS metric semantic treatment distinguishes money from completed jobs
+PASS laundry illustration has no external dependency
+FRESH & FABRIC UI 15/15 PASS (pure functions, not browser)
+PASS catalogue tile uses real service id, price, unit
+PASS catalogue escapes user-supplied name and ID
+PASS capacity overload
+PASS capacity exact
+PASS invalid capacity is not presented as zero
+PASS active machine load visible and availability accurate
+PASS machine load not fabricated without permission
+PASS currency numeric sort
+PASS quantity numeric sort
+PASS natural identifier sort
+PASS finance summary shows source projection limitation
+V080 UI 26/26 PASS (pure functions, not browser)
+PASS workspace exposes skip link and navigation landmarks
+V100 UI additional 1/1 PASS (markup only)
+

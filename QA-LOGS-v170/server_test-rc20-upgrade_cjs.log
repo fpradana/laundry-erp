@@ -1,0 +1,5 @@
+PASS RC14 upgrade preserves receipts and permissions, posting remains opt-in
+RC20 UPGRADE 1/1 PASS
+
+(node:79455) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

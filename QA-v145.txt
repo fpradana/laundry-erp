@@ -1,0 +1,73 @@
+RC45: 49/49 non-browser suites PASS; browser NOT_RUN
+server_test-http_cjs: PASS
+server_test-commercial-http_cjs: PASS
+server_test-resources-http_cjs: PASS
+server_test-resource-upgrade_cjs: PASS
+server_test-migration_cjs: PASS
+server_test-upgrade_cjs: PASS
+server_test-finance-http_cjs: PASS
+server_test-finance-upgrade_cjs: PASS
+server_test-enterprise-http_cjs: PASS
+server_test-enterprise-upgrade_cjs: PASS
+server_test-portal-http_cjs: PASS
+server_test-portal-upgrade_cjs: PASS
+test-static_cjs: PASS
+server_test-premium-http_cjs: PASS
+web_test-premium_cjs: PASS
+server_test-security-http_cjs: PASS
+server_test-recovery_cjs: PASS
+server_test-data-check_cjs: PASS
+server_test-advanced-http_cjs: PASS
+server_test-advanced-upgrade_cjs: PASS
+server_test-readiness-http_cjs: PASS
+server_test-readiness-upgrade_cjs: PASS
+server_test-release-http_cjs: PASS
+server_test-release-data_cjs: PASS
+tools_test-release-gate_cjs: PASS
+server_test-rc6_cjs: PASS
+tools_test-demo-seed_cjs: PASS
+server_test-rc6-upgrade_cjs: PASS
+server_test-rc11_cjs: PASS
+server_test-rc11-upgrade_cjs: PASS
+web_test-rc14_cjs: PASS
+server_test-rc20_cjs: PASS
+server_test-rc20-upgrade_cjs: PASS
+server_test-rc24_cjs: PASS
+server_test-rc24-upgrade_cjs: PASS
+server_test-rc28_cjs: PASS
+server_test-rc28-upgrade_cjs: PASS
+server_test-rc33_cjs: PASS
+server_test-rc33-upgrade_cjs: PASS
+web_test-rc33_cjs: PASS
+server_test-rc36_cjs: PASS
+server_test-rc36-upgrade_cjs: PASS
+web_test-rc36_cjs: PASS
+server_test-rc39_cjs: PASS
+server_test-rc42_cjs: PASS
+server_test-rc42-upgrade_cjs: PASS
+server_test-rc45_cjs: PASS
+server_test-rc45-upgrade_cjs: PASS
+server_test-rc45-volume_cjs: PASS
+Results: /mnt/data/laundry-erp-v1.00-rc45/uat-results/2026-12-14T18-05-12-012Z-56328
+
+PASS legacy defaults and policy authorization, validation, optimistic concurrency
+PASS minimum, cap, stale preview, disabled redemption and rollback
+RC45 HTTP 2/2 PASS
+
+(node:57018) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+PASS RC42 upgrade preserves payments, permission, statement match and loyalty rates; strict policy defaults off
+RC45 UPGRADE 1/1 PASS
+
+(node:57029) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+PASS 10,000 orders; 20 paged reads (4 concurrent), exact totals, search, last page and tenant isolation
+VOLUME_METRICS {"orders":10000,"otherTenantOrders":100,"requests":20,"concurrency":4,"medianMs":42.31,"p95Ms":51.13,"maxMs":51.18,"maxResponseBytes":17508,"node":"v22.16.0","platform":"linux"}
+RC45 VOLUME 1/1 PASS
+
+(node:57042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+UI syntax checks passed; browser deferred. Static demo diff empty.

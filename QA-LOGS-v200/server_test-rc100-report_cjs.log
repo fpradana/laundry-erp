@@ -1,0 +1,5 @@
+PASS receivable totals, separate payment/refund sums, excluded settled/incomplete orders, outlet and tenant isolation, revoked permission
+RC100_REPORT {"tenantOrders":4000,"otherTenantOrders":100,"returnedRows":1000,"requests":20,"concurrency":4,"medianMs":55.12,"p95Ms":105.7,"maxMs":107.74,"maxBytes":249001,"node":"v22.16.0","platform":"linux"}
+
+(node:34727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

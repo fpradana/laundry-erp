@@ -1,0 +1,4 @@
+PASS malformed HTTP responses preserve status and safe error text
+PASS detached modal response cannot close or refresh a replacement workspace
+PASS active modal success remains functional
+

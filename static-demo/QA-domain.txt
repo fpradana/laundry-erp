@@ -1,0 +1,34 @@
+PASS mixed kg and unit pricing
+PASS unique sequence
+PASS invalid quantity
+PASS fractional piece rejected
+PASS invalid customer
+PASS invalid outlet
+PASS expired due date
+PASS partial payment
+PASS overpayment rejected
+PASS negative payment rejected
+PASS unknown payment method rejected
+PASS ordered state transitions
+PASS handover blocked before paid
+PASS settlement then handover
+PASS completed order cannot advance
+PASS stock movement
+PASS negative stock blocked
+17/17 PASS
+PASS discount before tax
+PASS discount exceeds subtotal
+PASS invalid tax
+PASS fractional discount rejected
+PASS payment uses net total
+PASS edit cannot reduce below paid
+PASS edit preserves payments and snapshots
+PASS cancel with paid blocked
+PASS overrefund blocked
+PASS refund reason required
+PASS refund reduces net paid
+PASS full refund then cancel
+PASS cancelled order locked
+PASS processing order cannot edit or cancel
+PASS completed refund blocked
+32/32 PASS total

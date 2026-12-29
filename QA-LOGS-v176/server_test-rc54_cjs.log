@@ -1,0 +1,15 @@
+METRIC create 24 HTTP writes ms=183.60
+PASS disk WAL, two processes, 24 concurrent order writes with ledger active
+METRIC 48 competing payment requests plus successful replays ms=182.83
+PASS two process payment race: one success per version, replay does not double post
+PASS RBAC viewer editor, outlet move, session revocation and stale replay
+PASS identical simultaneous idempotency keys across processes post exactly once
+PASS verified restore detects source drift; original intact, no automatic promotion
+RC54 HTTP/RECOVERY 5/5 PASS
+
+(node:8058) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8065) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8076) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

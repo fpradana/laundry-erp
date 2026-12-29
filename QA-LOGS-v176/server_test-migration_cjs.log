@@ -1,0 +1,8 @@
+PASS dry run identifies ambiguous customer outlet
+PASS ambiguous customer blocks apply
+PASS master imported atomically; financial history excluded
+PASS repeat import rejected
+4/4 migration scenarios passed
+
+(node:7417) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

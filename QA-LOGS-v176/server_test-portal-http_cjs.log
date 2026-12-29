@@ -1,0 +1,12 @@
+PASS portal assets, synthetic master and orders
+PASS tracking grant scope, no token stored or PII returned
+PASS live tracking and revocation
+PASS booking grant catalog isolation and request validation
+PASS booking decision, conversion and double link guards
+PASS manual notification draft with no delivery claim
+PASS permission and branch scope, no stale access
+PASS customer wallet and loyalty history require separate permission and scope
+8/8 portal and history HTTP scenarios passed
+
+(node:7526) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

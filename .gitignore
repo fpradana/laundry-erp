@@ -1,0 +1,11 @@
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+node_modules/
+
+backups/
+*.sqlite3
+
+uat-results/

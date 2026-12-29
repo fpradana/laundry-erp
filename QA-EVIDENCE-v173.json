@@ -1,0 +1,466 @@
+{
+  "version": "1.0.0-rc.73",
+  "sourceFingerprint": "239f59c0ebe2219b6f89a71b0c2dba65adcaf95a0a48a85d7f758033d31785ad",
+  "summary": {
+    "path": "summary.json",
+    "bytes": 8242,
+    "sha256": "83b180b85c11e11eee72c2df1b144baaa7b79f7d2b4bc1921a860cb2c5f9e5b7"
+  },
+  "logs": [
+    {
+      "path": "server_test-http_cjs.log",
+      "bytes": 1360,
+      "sha256": "90d6b3973ee65cfcb1e331fab6d3b83ddea6ceee539fb2ef09f0984106558c1f",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-commercial-http_cjs.log",
+      "bytes": 1106,
+      "sha256": "d8b0023adf73791cf564a7f8262b6d09dfe2f34110a97eeb1d590446d4224dfc",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-resources-http_cjs.log",
+      "bytes": 1063,
+      "sha256": "59046a2dd7f2bc6f817c8d9b0a55cadc2ec285d1854c9c644e4cbe0d91a1473d",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-resource-upgrade_cjs.log",
+      "bytes": 211,
+      "sha256": "b170751a48c3ffcf59a85a65b31420e0c9ac9e9dd059bf26aea3dc514c10ad39",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-migration_cjs.log",
+      "bytes": 376,
+      "sha256": "c5b1273770ccdbb8d85e8ab6c7b6dff1dbe7556c986bab15da9c6b43dc1e125d",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-upgrade_cjs.log",
+      "bytes": 262,
+      "sha256": "c0a92f1f7e725c783462e45af2ebdceb9ec65c3aa701fee21e0a06a86cc09c83",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-finance-http_cjs.log",
+      "bytes": 742,
+      "sha256": "b9453d034ee79e43f5bc04e287be05de4cf9bca7041e7d501029017602decf03",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-finance-upgrade_cjs.log",
+      "bytes": 211,
+      "sha256": "a165a0b9726c21f5dafc660f28ffad5eef094e1bd1a4ddbb30b56b6f54e310c3",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-enterprise-http_cjs.log",
+      "bytes": 789,
+      "sha256": "c24b774f3b0cec43492003f2dc7b3a81d15c05aca6f9710ae42d6b2fe45ae1cb",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-enterprise-upgrade_cjs.log",
+      "bytes": 211,
+      "sha256": "32f65cd98b07a0f0c2ae27f7cbcfd2df5dbc867033064c001f8f7de69a2066c6",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-portal-http_cjs.log",
+      "bytes": 656,
+      "sha256": "d15c54307335e0e03ca4a80040b33198432054298afbf835306343e719c03f6b",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-portal-upgrade_cjs.log",
+      "bytes": 211,
+      "sha256": "4dec0b1e523cc516b48eb644bf4982ee2df779b393a144874930abb3b50252a1",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "test-static_cjs.log",
+      "bytes": 12801,
+      "sha256": "a5fb1d9a602b1e7a0d8c477259af090496194d7a3e86409a5a97574ffd23c311",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-premium-http_cjs.log",
+      "bytes": 548,
+      "sha256": "cd2515ac0234b8601e519c2d660326bf34a969c4d3861710f7438053f8ca38de",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "web_test-premium_cjs.log",
+      "bytes": 1351,
+      "sha256": "54455d498300271911d3d0be748f16f7908e87ec7d979323652b212bbd199387",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-security-http_cjs.log",
+      "bytes": 854,
+      "sha256": "d46f259cd0971ac0eefd831c874b73e9952a54a1734b062bf192fb0977ceb361",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-recovery_cjs.log",
+      "bytes": 392,
+      "sha256": "2b0697aae1c48780d0ee7b0d2780799fcd7fb6c487924d74c9e4f47981b03c36",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-data-check_cjs.log",
+      "bytes": 338,
+      "sha256": "8a44c7cefcc9d83a3310e0418016462fdb97c044e657e0813899f84211ed8e6b",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-advanced-http_cjs.log",
+      "bytes": 845,
+      "sha256": "7faf1dc16a230a13a1606f50a192d0df3cd54119b44ca6f39ac9b61befcc844a",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-advanced-upgrade_cjs.log",
+      "bytes": 211,
+      "sha256": "9601f7dee357cc8ead9d2ea53150e81347c53312baef7a8197c4aed5e326fa10",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-readiness-http_cjs.log",
+      "bytes": 827,
+      "sha256": "4ed07d468116d0c29522e39b7a2d3c2775928aa0df4bc8c48031d9d8b6c0eeb2",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-readiness-upgrade_cjs.log",
+      "bytes": 211,
+      "sha256": "d2cb2852e829530a82fc262169256b8b87a42d56a6b87229f87a6a537f208085",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-release-http_cjs.log",
+      "bytes": 472,
+      "sha256": "c4bf99a5e0b89b73ab3887585085964f03002bd5779acefe86d0f4344fab55e8",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-release-data_cjs.log",
+      "bytes": 457,
+      "sha256": "c4d8024c42bca7848c71edec3d976baa67d9e31a52ceaf504688f938748d14bf",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "tools_test-release-gate_cjs.log",
+      "bytes": 240,
+      "sha256": "901d03d5a65f0596926ccf2b18f6f757df23ff6bf8443d0a61c211b24537cdae",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc6_cjs.log",
+      "bytes": 492,
+      "sha256": "e02b0a454e8fc20055215dc00b1435768e4ce8062e92d71518e5d56709fe57b3",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "tools_test-demo-seed_cjs.log",
+      "bytes": 267,
+      "sha256": "ed8572d22220c3f4217bc8f6e9fd9cd5e9284a9955d87b621b8fd6984c0ae80b",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc6-upgrade_cjs.log",
+      "bytes": 260,
+      "sha256": "eeeeeec2c25868e56d3d49e05d9249b6d314e0e0a91d4aeb750d13acb44d71d4",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc11_cjs.log",
+      "bytes": 485,
+      "sha256": "c9f8a7ef3b4b2ad5608763828ce4d605b422e65af51c1ed73bf45a897aabe44f",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc11-upgrade_cjs.log",
+      "bytes": 260,
+      "sha256": "f9bc81944ef4e2ecf03cace05d29336f661b79523e86eeb2b62338cc8872ccac",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "web_test-rc14_cjs.log",
+      "bytes": 473,
+      "sha256": "6db2fb11c37c7e79db0936c0eb83e1b002f63d72a36d4fd72896854755feb62f",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc20_cjs.log",
+      "bytes": 687,
+      "sha256": "23af80c7652e414fb3cf375352de8ea7e88db49b0507af8a1a8c6a129e088954",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc20-upgrade_cjs.log",
+      "bytes": 269,
+      "sha256": "f7cd6482e126d43df7131ef3ec2471e777df04896993be3973f956d85f83255c",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc24_cjs.log",
+      "bytes": 645,
+      "sha256": "7b09de5e9174d31d54269182de4f2da7763d11df4830bb93daafd8d11a0aff44",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc24-upgrade_cjs.log",
+      "bytes": 286,
+      "sha256": "53d4a41504c9a43063874eed8b1922d790898153106e79236e399e9303e34a39",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc28_cjs.log",
+      "bytes": 1090,
+      "sha256": "179c7f4393016b4d51502c03d07b17959ba4f0e4c289fee7e7946fc91a37e836",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc28-upgrade_cjs.log",
+      "bytes": 291,
+      "sha256": "ad7d78838f04e7218b183b4f09a4af83f7ad3ac0d10fa5ddac1ba0e827b9dc9c",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc33_cjs.log",
+      "bytes": 600,
+      "sha256": "c11ce7cae46569e3598e0a0952933348aa9c759f28eb552beeb7f512e04e7369",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc33-upgrade_cjs.log",
+      "bytes": 280,
+      "sha256": "17cae8698a77d0cd0d7a7fce459412402b6c41cff121071b5e2c46b8fb73d8c8",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "web_test-rc33_cjs.log",
+      "bytes": 183,
+      "sha256": "636411a83543185cdcaabc3da97992be2ab52f5c3492a17fe9a92729c98655ec",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc36_cjs.log",
+      "bytes": 503,
+      "sha256": "f006a48a9c4e4576d71958ea41358cd22953eddcd265bbbdfb6e98050dc87f96",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc36-upgrade_cjs.log",
+      "bytes": 280,
+      "sha256": "0965daab21e6d9fd12ff4fcbd0c85506336a6231b4f84f1f8ab5b691e1b16390",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "web_test-rc36_cjs.log",
+      "bytes": 128,
+      "sha256": "4d66fcf29d435cc8c344f32fccc14d0ad618eb6aaed1755bdaecb24921e6f579",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc39_cjs.log",
+      "bytes": 441,
+      "sha256": "2f85923c70345078997975f573f8eff2665225189ccc9e3b6f390615ac2591c3",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc42_cjs.log",
+      "bytes": 452,
+      "sha256": "5ef4b92ebf52a2029f999d019d2c1ec02cb86e7154ba5cf39a789b9f6a365d46",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc42-upgrade_cjs.log",
+      "bytes": 304,
+      "sha256": "4d9bba1e2bdba19def0ac53205167f355276a97fb708c58e623b80f12ed4b005",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc45_cjs.log",
+      "bytes": 338,
+      "sha256": "cb6fee96cb5bfe13d4246e3b05a2c8fe3a285454d5471d03ba96b20014bab628",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc45-upgrade_cjs.log",
+      "bytes": 304,
+      "sha256": "5f0474fe3946c7d61c078a8a9d28940376bfa9eb9954eb3df209fbf66d866a24",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc45-volume_cjs.log",
+      "bytes": 487,
+      "sha256": "909ecde95e3ba2ca327b903d7b9c3f96e35e59e8ecf1db726051b9effe99e7b0",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc50_cjs.log",
+      "bytes": 297,
+      "sha256": "a8341141f028cf8e389fe9f213c1e503d5c5f1df8b75d480383a663abc19be21",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "web_test-rc50_cjs.log",
+      "bytes": 120,
+      "sha256": "3094d9bce3f228b726d0dee2d4bd2ad3476f9d8aa690fca63c74e9c4eb069019",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc54_cjs.log",
+      "bytes": 1043,
+      "sha256": "cc771516a6c1696eca05d892c2b3f8a4a0f31f7c4c01a415ce6872355125bdab",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc58_cjs.log",
+      "bytes": 324,
+      "sha256": "20bf0ae774f3449299d88f73b977efafabb4cf1393f7c4c5c2b3fff7536d5bf9",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "web_test-rc58_cjs.log",
+      "bytes": 117,
+      "sha256": "f4491d0b16f84ac4e73d1f669b5f779658996cea70c1447c7e8ac019b299bdc1",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "tools_test-preflight_cjs.log",
+      "bytes": 309,
+      "sha256": "ec8cb894e83783cef9451e35f237f78d38529e6b029c81769b401fd2ad64adc9",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "tools_test-acceptance_cjs.log",
+      "bytes": 441,
+      "sha256": "0101f986312781b135c9ad0faa8185778013db255bbf5518e091701820442f90",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc64_cjs.log",
+      "bytes": 495,
+      "sha256": "b82217023c2c48da75d697478e632a5db1cf8860a7e7de3136b9f2e1ca6926fa",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc64-volume_cjs.log",
+      "bytes": 850,
+      "sha256": "4b03fc893b023a793a1e6fb63f23da7ac3311bc7459da0dd45a77286c28081b0",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "web_test-rc68_cjs.log",
+      "bytes": 191,
+      "sha256": "5ba46320ebecb064053b7c5882d3458729fb4af20c243892b08d01bb7dc78ed2",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "tools_test-rc68-rehearsal_cjs.log",
+      "bytes": 369,
+      "sha256": "755dd9eb19435b1e19bfa418c4fe658c23bc67c433842b5f6ce07d83672983c5",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "tools_test-qa-evidence_cjs.log",
+      "bytes": 139,
+      "sha256": "bff6ad81edcf32b24c24f5e92229a0acfcb882c3feaea6a5d9d982b42b4c9fa8",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "tools_test-rc70_cjs.log",
+      "bytes": 418,
+      "sha256": "11f783eaeab899016f468f0a191828ee9838484d3c2b9030ff9c09fa5f1240da",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "server_test-rc73_cjs.log",
+      "bytes": 380,
+      "sha256": "fe65da0d938a055c38abff859704cbdbb27750d6e4d51f0e37837d6cb6610b9d",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "path": "tools_test-rc73_cjs.log",
+      "bytes": 247,
+      "sha256": "5178ebe252ffff63b416f3eb32ea59b192c9b4e589f2f18768f3882c756f2b96",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "screenshots": [],
+  "technicalGate": "BLOCKED",
+  "blockers": [
+    "Browser smoke not passed"
+  ],
+  "releaseApproved": false,
+  "realDataAllowed": false
+}

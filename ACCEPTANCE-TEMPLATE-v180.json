@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0-rc.80",
+  "sourceFingerprint": "18dbdfde159aebf1966e6ccba2af02325ec4a9efef3e61597b28c6ddf6097211",
+  "mode": "synthetic-only",
+  "checks": [
+    {
+      "id": "scope",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "browser_visual",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "windows_ops",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "security",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "financial",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "workload",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "evidence": []
+    },
+    {
+      "id": "pilot",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "evidence": []
+    }
+  ]
+}

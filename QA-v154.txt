@@ -1,0 +1,80 @@
+server_test-http_cjs: PASS
+server_test-commercial-http_cjs: PASS
+server_test-resources-http_cjs: PASS
+server_test-resource-upgrade_cjs: PASS
+server_test-migration_cjs: PASS
+server_test-upgrade_cjs: PASS
+server_test-finance-http_cjs: PASS
+server_test-finance-upgrade_cjs: PASS
+server_test-enterprise-http_cjs: PASS
+server_test-enterprise-upgrade_cjs: PASS
+server_test-portal-http_cjs: PASS
+server_test-portal-upgrade_cjs: PASS
+test-static_cjs: PASS
+server_test-premium-http_cjs: PASS
+web_test-premium_cjs: PASS
+server_test-security-http_cjs: PASS
+server_test-recovery_cjs: PASS
+server_test-data-check_cjs: PASS
+server_test-advanced-http_cjs: PASS
+server_test-advanced-upgrade_cjs: PASS
+server_test-readiness-http_cjs: PASS
+server_test-readiness-upgrade_cjs: PASS
+server_test-release-http_cjs: PASS
+server_test-release-data_cjs: PASS
+tools_test-release-gate_cjs: PASS
+server_test-rc6_cjs: PASS
+tools_test-demo-seed_cjs: PASS
+server_test-rc6-upgrade_cjs: PASS
+server_test-rc11_cjs: PASS
+server_test-rc11-upgrade_cjs: PASS
+web_test-rc14_cjs: PASS
+server_test-rc20_cjs: PASS
+server_test-rc20-upgrade_cjs: PASS
+server_test-rc24_cjs: PASS
+server_test-rc24-upgrade_cjs: PASS
+server_test-rc28_cjs: PASS
+server_test-rc28-upgrade_cjs: PASS
+server_test-rc33_cjs: PASS
+server_test-rc33-upgrade_cjs: PASS
+web_test-rc33_cjs: PASS
+server_test-rc36_cjs: PASS
+server_test-rc36-upgrade_cjs: PASS
+web_test-rc36_cjs: PASS
+server_test-rc39_cjs: PASS
+server_test-rc42_cjs: PASS
+server_test-rc42-upgrade_cjs: PASS
+server_test-rc45_cjs: PASS
+server_test-rc45-upgrade_cjs: PASS
+server_test-rc45-volume_cjs: PASS
+server_test-rc50_cjs: PASS
+web_test-rc50_cjs: PASS
+server_test-rc54_cjs: PASS
+Results: /mnt/data/laundry-erp-v1.00-rc54/uat-results/2026-12-14T18-22-24-928Z-63062
+
+=== RC54 concurrency/RBAC/recovery ===
+METRIC create 24 HTTP writes ms=98.99
+PASS disk WAL, two processes, 24 concurrent order writes with ledger active
+METRIC 48 competing payment requests plus successful replays ms=106.43
+PASS two process payment race: one success per version, replay does not double post
+PASS RBAC viewer editor, outlet move, session revocation and stale replay
+PASS identical simultaneous idempotency keys across processes post exactly once
+PASS verified restore detects source drift; original intact, no automatic promotion
+RC54 HTTP/RECOVERY 5/5 PASS
+
+(node:63658) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:63665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:63672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== 10k read benchmark ===
+PASS 10,000 orders; 20 paged reads (4 concurrent), exact totals, search, last page and tenant isolation
+VOLUME_METRICS {"orders":10000,"otherTenantOrders":100,"requests":20,"concurrency":4,"medianMs":39.12,"p95Ms":49.89,"maxMs":60.48,"maxResponseBytes":17508,"node":"v22.16.0","platform":"linux"}
+RC45 VOLUME 1/1 PASS
+
+(node:63637) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Browser: NOT_RUN. Python syntax checked via ast.parse; no visual verification.

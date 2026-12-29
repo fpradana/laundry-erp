@@ -1,0 +1,37 @@
+PASS profile update and duplicate phone protection
+PASS voucher applies before tax
+PASS voucher rejects manual stacking
+PASS voucher minimum enforced
+PASS voucher outlet enforced
+PASS voucher one use per customer
+PASS voucher quota enforced and cancellation releases quota
+PASS expired voucher blocked
+PASS voucher off blocks new usage and retains past orders
+PASS promotional order edit blocked
+PASS loyalty earns only after completion and payment
+PASS tier snapshotted
+PASS points reserve and release on cancellation
+PASS invalid point step blocked
+PASS topup and deposit payment cash counted once
+PASS wallet insufficient checkout no order created
+PASS wallet withdrawal and overdraft
+PASS deposit refund restores balance without cash
+PASS external refund cannot convert deposit to cash
+PASS credit approval and handover with unpaid balance
+PASS credit limit cross outlet
+PASS credit contract closure blocked with exposure
+PASS credit requires active contract
+PASS credit with deposit reduces exposure
+PASS invoice consolidation and partial allocation
+PASS invoice rejects duplicate orders and repeat billing
+PASS invoice rejects cross outlet
+PASS invoice cannot include active order
+PASS invoice overpayment rejected without mutation
+PASS invoice settlement frees credit limit
+PASS credit voucher stacking rejected
+PASS module off blocks deposit mutation
+32/32 PASS commercial domain
+PASS credit requires invoice module enabled
+PASS credit refund validated against limit
+PASS credit refund with sufficient limit permits cancellation
+35/35 PASS final commercial domain

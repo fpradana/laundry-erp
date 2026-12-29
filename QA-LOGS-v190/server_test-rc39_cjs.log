@@ -1,0 +1,7 @@
+PASS POS search, late and outlet filters are bounded; aggregates are exact
+PASS merge lookup independent of page, excludes paid and other outlet; server authorization
+PASS shift coverage is advisory, scoped and hides attendance data without permission
+RC39 HTTP 3/3 PASS
+
+(node:19705) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

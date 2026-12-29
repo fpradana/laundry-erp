@@ -1,0 +1,7 @@
+PASS statement void is owner-only, immutable and requires release of active match
+PASS statement history is scoped, and replacement can use a new reference without changing journals
+PASS strict shift policy rejects uncovered assignments and protects future tasks
+RC42 HTTP 3/3 PASS
+
+(node:76724) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,5 @@
+PASS all requested checks passing is not release approval
+PASS browser missing or skipped is blocked
+PASS old evidence, duplicate and failed suite blocked
+RELEASE GATE 3/3 PASS
+

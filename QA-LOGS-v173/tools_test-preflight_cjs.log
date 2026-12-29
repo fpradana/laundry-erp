@@ -1,0 +1,6 @@
+PASS runtime version bounds
+PASS manifest version, traversal, duplicate and tamper checks
+PASS missing database never created by preflight
+
+(node:83294) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

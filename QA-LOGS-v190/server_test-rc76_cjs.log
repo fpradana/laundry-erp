@@ -1,0 +1,6 @@
+PASS receipt reconciliation and supplier outlet mismatch prevent further writes
+PASS transfer discrepancy blocks receipt atomically; corrected fixture reconciles
+PASS invoice payment permission required for read, write and replay
+
+(node:20035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

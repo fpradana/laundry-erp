@@ -1,0 +1,4 @@
+PASS financial overview distinguishes income, expense, profit
+PASS liquid account summary escapes names and labels projections accurately
+RC33 UI 2/2 PASS (pure markup, not browser)
+

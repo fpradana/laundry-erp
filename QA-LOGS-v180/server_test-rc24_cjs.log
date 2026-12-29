@@ -1,0 +1,10 @@
+PASS append-only reopen and reclose with expected cutoff, legacy close preserved
+PASS manual reversal posts new journal, not mutation of original
+PASS backup upgrade-copy verifies active ledger and closed periods, drift detected read-only
+PASS reservation enforced on batch and manual advance, then consumed atomically
+PASS reward policy, paid first order eligibility, one-time grant and reversal
+PASS new controls are tenant and owner isolated
+RC24 HTTP & RECOVERY 6/6 PASS
+
+(node:11881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

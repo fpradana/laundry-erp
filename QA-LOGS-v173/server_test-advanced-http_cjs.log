@@ -1,0 +1,14 @@
+PASS reprice reads catalog and preserves id, atomic replay
+PASS stale, cross tenant, invalid quantity and missing reason rejected with rollback
+PASS paid and promotional orders cannot be repriced
+PASS new optional modules off, dependency enforced
+PASS exception opens once, locks tag packing and feature disable
+PASS open issue prevents actual handover, resolution requires repacking
+PASS customer history scope and financial redaction
+PASS bank snapshot derives historical book balance, excludes later entries
+PASS user scope requires owner, revokes all sessions, applies new outlets
+PASS audit records changes and no unexpected accounting journals
+ADVANCED HTTP 10/10 PASS
+
+(node:82838) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

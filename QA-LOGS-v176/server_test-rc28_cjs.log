@@ -1,0 +1,13 @@
+PASS optional feature defaults off; split conserves original per-line rounded price, immutable receipt and atomic replay
+PASS merge preserves survivor receipt and source historical lines; invalid customer and stale versions rejected
+PASS paid, discounted, tagged and planned orders cannot split; failed operations leave history unchanged
+PASS paid reprice preserves posted payment entries, disallows below-paid total and posts final revenue correctly
+PASS viewer, cross tenant, and revoked feature cannot replay write; scope protects history and bulk order list
+PASS order lookup indexes exist and query planner uses payment order index
+PASS same-outlet viewer cannot write or read amounts without payment permission; paid adjustment remains owner-only
+Order list prepare calls: 6 before / 6 after 300 additional rows
+PASS populated order list uses fixed prepare count with 300 additional scoped rows
+RC28 HTTP 8/8 PASS
+
+(node:7889) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

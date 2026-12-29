@@ -1,0 +1,21 @@
+PASS seed and machine creation
+PASS overload rollback and invalid stage
+PASS active batch locks machine and order
+PASS inventory creation and positive valuation
+PASS consume material once and reject insufficient stock
+PASS maintenance cannot start while batch active
+PASS finish wash and dry; completed batch cannot consume
+PASS maintenance blocks machine then releases
+PASS label and QC rewash
+PASS delivery locks direct handover and requires packed labels and payment
+PASS transfer conserves quantity and value while in transit
+PASS stock count conflict and valid posting
+PASS PO requires approval; partial receipt and exact valuation
+PASS tenant isolation and no resource data leaks
+PASS RBAC default deny, viewer cannot mutate, revoked replay blocked
+PASS feature dependencies and active workflow guard
+PASS foreign key and stock ledger reconciliation
+17/17 resource HTTP scenarios passed
+
+(node:19172) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,6 @@
+'use strict';
+const {snapshot,verifyFile}=require('../server/recovery.cjs');const {open}=require('../server/db.cjs');const {auditData}=require('../server/check-data.cjs');const {sourceAudit}=require('../server/source-audit.cjs');const {postedAudit}=require('../server/posted-audit.cjs');const {operationalAudit}=require('../server/operational-audit.cjs');
+// Never promote automatically. Requires a new destination path.
+function upgradeCopy(source,destination){snapshot(source,destination,{restore:true});const db=open(destination);try{if(db.prepare('PRAGMA foreign_key_check').all().length)throw Error('Foreign key check failed after migration')}finally{db.close()}const structural=verifyFile(destination),business=auditData(destination),sources=sourceAudit(destination),posting=postedAudit(destination),operations=operationalAudit(destination);return {version:require('../package.json').version,destination,structural,business,sources,posting,operations,ok:business.ok&&sources.ok&&posting.ok&&operations.ok,requiresManualPromotion:true}}
+if(require.main===module){try{if(process.argv.length!==4)throw Error('Usage: node tools/upgrade-copy.cjs SOURCE NEW_COPY');const r=upgradeCopy(...process.argv.slice(2));console.log(JSON.stringify(r,null,2));if(!r.ok)process.exitCode=2}catch(e){console.error(e.message);process.exitCode=1}}
+module.exports={upgradeCopy};

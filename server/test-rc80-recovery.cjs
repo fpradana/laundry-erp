@@ -1,0 +1,6 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{open,bootstrap}=require('./db.cjs'),{snapshot,verifyFile}=require('./recovery.cjs');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'laundry-rc80-'));let db;
+try{const source=path.join(dir,'source.sqlite');db=open(source);bootstrap(db,{name:'QA',username:'owner',password:'Recovery-Password-123'});for(const suffix of ['-wal','-shm','-journal']){const dest=path.join(dir,'target'+suffix.slice(1)+'.sqlite');const side=dest+suffix;fs.writeFileSync(side,'existing');assert.throws(()=>snapshot(source,dest),/Sidecar SQLite sudah ada/);assert.equal(fs.existsSync(dest),false);assert.equal(fs.readFileSync(side,'utf8'),'existing')}console.log('PASS recovery rejects pre-existing WAL, SHM and journal sidecars without changing them');
+assert.throws(()=>verifyFile(dir),/Sumber bukan file/);const missing=path.join(dir,'missing.sqlite');assert.throws(()=>verifyFile(missing));assert.equal(fs.existsSync(missing),false);const dest=path.join(dir,'clean.sqlite');assert.equal(snapshot(source,dest).tenants,1);assert.equal(verifyFile(dest).integrity,'ok');console.log('PASS non-file and missing database rejected; clean snapshot still works');
+}finally{db?.close();fs.rmSync(dir,{recursive:true,force:true})}

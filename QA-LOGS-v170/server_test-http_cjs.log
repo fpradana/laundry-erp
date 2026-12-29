@@ -1,0 +1,35 @@
+PASS health and auth required
+PASS bad credentials denied
+PASS login and distinct tenant identities
+PASS CSRF rejected
+PASS owner creates scoped branch
+PASS create customer and service
+PASS tenant B cannot access tenant A master
+PASS create scoped cashier and operator
+PASS non-owner admin and cross-outlet denied
+PASS price taken from catalog not client
+PASS idempotent retry and conflict
+PASS unknown customer and foreign service rejected
+PASS invalid quantity rejected
+PASS tenant isolation for order list and mutations
+PASS operator viewer cannot create or pay
+PASS overpayment rejected and no row persisted
+PASS partial payment and duplicate retry
+PASS stale version rejected
+PASS production role required
+PASS production lifecycle to QC
+PASS QC cannot be bypassed
+PASS failed QC requires reason and rewashes
+PASS passed QC and unpaid handover blocked
+PASS settlement and final handover
+PASS permission changes immediately revoke editor
+PASS feature enforcement on server
+PASS audit isolated and append only
+PASS deactivation revokes session
+PASS logout invalidates cookie
+PASS browser HTML and script served
+PASS persistence survives DB reopen
+31/31 HTTP integration scenarios passed
+
+(node:78951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

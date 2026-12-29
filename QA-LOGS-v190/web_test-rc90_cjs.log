@@ -1,0 +1,4 @@
+PASS delayed tracking refresh cannot reopen closed access or overwrite newer grant
+PASS booking duplicate submit and refresh blocked while pending; successful booking remains acknowledged on refresh failure
+PASS detached booking completion cannot issue a new view or reveal old data
+

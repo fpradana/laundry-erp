@@ -1,0 +1,8 @@
+PASS live WAL snapshot includes committed data
+PASS no overwrite existing file or source
+PASS restoration into new file revokes sessions and portal grants
+PASS invalid source rejected without destination
+RECOVERY 4/4 PASS
+
+(node:15051) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

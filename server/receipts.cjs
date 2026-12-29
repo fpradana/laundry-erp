@@ -1,0 +1,4 @@
+'use strict';
+function assignReceipt(db,tenant,id,created){const existing=db.prepare('SELECT number FROM receipt_numbers WHERE tenant=? AND order_id=?').get(tenant,id);if(existing)return existing.number;const ts=Date.parse(created);if(!Number.isFinite(ts))throw Error('Invalid order creation timestamp');const day=new Date(ts+7*3600000).toISOString().slice(0,10),seq=db.prepare('SELECT COALESCE(MAX(seq),0)+1 n FROM receipt_numbers WHERE tenant=? AND day=?').get(tenant,day).n,number='LD-'+day.replaceAll('-','')+'-'+String(seq).padStart(4,'0');db.prepare('INSERT INTO receipt_numbers VALUES(?,?,?,?,?)').run(tenant,id,day,seq,number);return number}
+function backfillReceipts(db){for(const o of db.prepare('SELECT o.tenant,o.id,o.created FROM orders o LEFT JOIN receipt_numbers n ON n.tenant=o.tenant AND n.order_id=o.id WHERE n.order_id IS NULL ORDER BY o.tenant,o.created,o.id').all())assignReceipt(db,o.tenant,o.id,o.created)}
+module.exports={assignReceipt,backfillReceipts};

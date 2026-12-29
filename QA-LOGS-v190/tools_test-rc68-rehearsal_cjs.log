@@ -1,0 +1,5 @@
+PASS synthetic fresh install, populated backup, upgrade copy and verified restore; source sessions preserved
+PASS upgrade-copy refuses clean assessment for operational drift without modifying source
+
+(node:19974) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

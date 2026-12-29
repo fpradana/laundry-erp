@@ -1,0 +1,15 @@
+PASS order list redacts financial fields server side
+PASS viewer grant exposes values only while authorized
+PASS idempotent replay redacted after permission revoked
+PASS production mutation remains functional without financial permission
+PASS tracking grant requires financial read permission
+PASS invoice creation requires payment read permission
+PASS password change rejects missing CSRF and incorrect current password
+PASS self password change invalidates all sessions and old credential
+PASS owner reset scoped, owner account protected, nonowner denied
+PASS owner reset revokes session and no secrets in audit/idempotency
+PASS malformed hash fails safely
+SECURITY HTTP 11/11 PASS
+
+(node:11679) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

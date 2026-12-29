@@ -1,0 +1,5 @@
+PASS RC24 upgrade preserves receipts, payments, prior permissions; adjustment feature defaults off
+RC28 UPGRADE 1/1 PASS
+
+(node:79509) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

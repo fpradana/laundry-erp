@@ -1,0 +1,9 @@
+# RC54 — release hardening batch RC51–RC54
+
+- RC51: optional browser runner `qa-browser-v154.py` extends RC39 with planning search/reset, operator shift policy dialog, machine reservation route, loyalty redemption dialog, bank import dialog and ledger activation review dialog. Retains earlier POS lifecycle and mobile smoke. These new paths were syntax checked only, not browser executed.
+- RC52: new local CLI `node server/recovery.cjs restore-verified SOURCE NEW_FILE`. Restores a fresh snapshot, revokes sessions and portal grants as in ordinary restore, then runs structural, business, source and posted ledger audits on the copy. Exit 2 on audit findings; no automatic promotion, no source repair. Copy is retained for inspection. Old backup and restore remain available for forensic/recovery workflows. Requires a current schema; older versions should use upgrade-copy first. Audit report is not an accounting certification.
+- RC53: new disk-backed WAL regression with two separate Node server processes and one shared synthetic SQLite file. 24 concurrent order creations, 48 competing payment attempts, replay, identical key race, and posted ledger verification. No real data; not a sustained production benchmark. No architecture change to multi-server deployment support.
+- RC54: adversarial role/outlet regression: viewer versus editor, forbidden cross-outlet and cross-tenant operations, session invalidation on outlet reassignment, stale replay denial, ledger scoping, payment-field redaction. No independent penetration testing.
+- No schema, feature key, web application or static-demo changes. Scope intentionally limited to hardening; complex financial correction workflow remains open.
+
+QA: 52/52 non-browser suites, five new scenarios, source fingerprints match. Browser NOT_RUN; release gate BLOCKED. See QA-v154.txt and UAT-SUMMARY-v154.json.

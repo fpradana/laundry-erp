@@ -1,0 +1,5 @@
+PASS RC20 upgrade preserves active ledger, legacy cutoff and permissions; rewards default off
+RC24 UPGRADE 1/1 PASS
+
+(node:79474) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

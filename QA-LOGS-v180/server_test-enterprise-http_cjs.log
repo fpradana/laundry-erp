@@ -1,0 +1,13 @@
+PASS network region and franchise configuration, tenant isolation
+PASS scoped staff and feature permission defaults
+PASS hub draft locks local order and prevents cross-outlet creation
+PASS manifest staged handoff with outlet-specific actors and origin QC
+PASS role dashboard does not leak other outlets or restricted totals
+PASS PO maker-checker prevents bypass and self approval
+PASS payroll maker-checker rejection and resubmission
+PASS royalty snapshot uses completed pre-tax order and prevents duplicates
+PASS outbox acknowledgement deduplicates, tenant isolation, audit and FK
+9/9 enterprise HTTP scenarios passed
+
+(node:11546) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

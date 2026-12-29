@@ -1,0 +1,19 @@
+PASS role scope and scoped rows
+PASS owner controls configuration and region duplicates
+PASS franchise validates royalty and outlet link
+PASS royalty uses completed order dated in month, net before tax
+PASS user valid scope and owner locked
+PASS permission changes apply to scoped access
+PASS manifest cannot cross unauthorized source or same outlet
+PASS manifest requires designated hub and feature
+PASS manifest lifecycle and original order retained
+PASS hub cannot be converted while manifest open
+PASS draft manifest cancellation releases order, shipped cannot cancel
+PASS active pickup prevents dispatch
+PASS approval policy requires module and owner
+PASS request requires policy, correct outlet, eligible document
+PASS maker checker, duplicate request, exactly once apply
+PASS changed source requires reject and resubmit
+PASS apply failure leaves request pending
+PASS inactive requester cannot be deactivated while pending
+18/18 PASS enterprise domain

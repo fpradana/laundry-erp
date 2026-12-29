@@ -1,0 +1,5 @@
+PASS RC6 upgrade assigns stable legacy receipts across WIB boundary
+RC11 UPGRADE 1/1 PASS
+
+(node:15222) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

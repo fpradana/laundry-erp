@@ -1,0 +1,26 @@
+{
+  "name": "laundry-erp-local",
+  "version": "1.0.0-rc.100",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/server.cjs",
+    "bootstrap": "node server/bootstrap.cjs",
+    "test": "node server/test-http.cjs && node server/test-commercial-http.cjs && node server/test-resources-http.cjs && node server/test-resource-upgrade.cjs && node server/test-migration.cjs && node server/test-upgrade.cjs && node server/test-finance-http.cjs && node server/test-finance-upgrade.cjs && node server/test-enterprise-http.cjs && node server/test-enterprise-upgrade.cjs && node server/test-portal-http.cjs && node server/test-portal-upgrade.cjs && node test-static.cjs && node server/test-premium-http.cjs && node web/test-premium.cjs && node server/test-security-http.cjs && node server/test-recovery.cjs && node server/test-data-check.cjs && node server/test-advanced-http.cjs && node server/test-advanced-upgrade.cjs && node server/test-readiness-http.cjs && node server/test-readiness-upgrade.cjs && node server/test-release-http.cjs && node server/test-release-data.cjs && node tools/test-release-gate.cjs && node server/test-rc6.cjs && node tools/test-demo-seed.cjs && node server/test-rc6-upgrade.cjs && node server/test-rc11.cjs && node server/test-rc11-upgrade.cjs && node web/test-rc14.cjs && node server/test-rc20.cjs && node server/test-rc20-upgrade.cjs && node server/test-rc24.cjs && node server/test-rc24-upgrade.cjs && node server/test-rc28.cjs && node server/test-rc28-upgrade.cjs && node server/test-rc33.cjs && node server/test-rc33-upgrade.cjs && node web/test-rc33.cjs && node server/test-rc36.cjs && node server/test-rc36-upgrade.cjs && node web/test-rc36.cjs && node server/test-rc39.cjs && node server/test-rc42.cjs && node server/test-rc42-upgrade.cjs && node server/test-rc45.cjs && node server/test-rc45-upgrade.cjs && node server/test-rc45-volume.cjs && node server/test-rc50.cjs && node web/test-rc50.cjs && node server/test-rc54.cjs && node server/test-rc58.cjs && node web/test-rc58.cjs && node tools/test-preflight.cjs && node tools/test-acceptance.cjs && node server/test-rc64.cjs && node server/test-rc64-volume.cjs && node web/test-rc68.cjs && node tools/test-rc68-rehearsal.cjs && node tools/test-qa-evidence.cjs && node tools/test-rc70.cjs && node server/test-rc73.cjs && node tools/test-rc73.cjs && node server/test-rc76.cjs && node web/test-rc80.cjs && node server/test-rc80-recovery.cjs && node server/test-rc85.cjs && node web/test-rc85.cjs && node server/test-rc90.cjs && node web/test-rc90.cjs && node server/test-rc95.cjs && node web/test-rc95.cjs && node server/test-rc100-report.cjs && node tools/test-rc100.cjs",
+    "recovery": "node server/recovery.cjs",
+    "check-data": "node server/check-data.cjs",
+    "uat": "node tools/uat.cjs",
+    "source-audit": "node server/source-audit.cjs",
+    "upgrade-copy": "node tools/upgrade-copy.cjs",
+    "release-gate": "node tools/release-gate.cjs",
+    "demo": "node tools/demo-seed.cjs",
+    "posted-audit": "node server/posted-audit.cjs",
+    "preflight": "node tools/preflight.cjs",
+    "acceptance": "node tools/acceptance.cjs",
+    "operational-audit": "node server/operational-audit.cjs",
+    "qa-evidence": "node tools/qa-evidence.cjs",
+    "qa-handover": "node tools/qa-handover.cjs"
+  }
+}

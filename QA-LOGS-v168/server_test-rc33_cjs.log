@@ -1,0 +1,9 @@
+PASS server archive pagination bounded, consistent and searchable by receipt
+PASS operator assignment validates plan, outlet and overlapping times; no salary fields
+PASS assigned plan cannot silently change; release validates optimistic version
+PASS draft cancellation preserves original campaign, immutable event and idempotent replay
+PASS viewer and tenant isolation for archive, operator and campaign writes
+RC33 HTTP 5/5 PASS
+
+(node:76661) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

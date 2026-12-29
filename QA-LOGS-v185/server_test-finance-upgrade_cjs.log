@@ -1,0 +1,4 @@
+1/1 v0.55 schema upgrade scenario passed
+
+(node:14863) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

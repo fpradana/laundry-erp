@@ -1,0 +1,5 @@
+# RC42 internal development guide
+
+Node >=22.13.0. Use synthetic data. Extract in a new directory and keep original database backups. `node tools/upgrade-copy.cjs SOURCE NEW_COPY` rehearses upgrade. `node tools/uat.cjs` runs all automated non-browser suites. `RUN_UAT.cmd --browser` additionally runs the retained RC39 browser smoke script (does not specifically cover new RC42 UI). Browser not executed; release gate BLOCKED. No local manual QA requested now.
+
+New endpoints: GET `/api/statement/history?row=ID`; POST `/api/statement/void` with `{row,reason,confirmed:true}`; POST `/api/workflow/shift-policy` with `{strict:boolean,expected:version|null}`. Statement read rows now include void metadata and summary; workflow/operators returns shift_policy only for attendance readers. All writes use existing CSRF and idempotency mechanisms. Owner required for void and policy changes. For a corrected statement, release active match, void row, import with new reference and match again. This is an audit workflow, not a bank transaction reversal. Strict policy only applies to planned future assignments and covering scheduled-shift cancellation. No production approval.

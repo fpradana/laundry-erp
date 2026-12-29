@@ -1,0 +1,13 @@
+PASS optional modules disabled and accounting dependency enforced
+PASS historical snapshot derives balance and blocks duplicates/future dates
+PASS snapshot detects historical change and retains original payload
+PASS manual reversal atomic, linked, non-destructive, once only
+PASS claims only after handover, no state or financial mutation
+PASS segmentation uses completed orders and separates inactive from new
+PASS segments and claims enforce prerequisites, outlet and financial visibility
+PASS owner-only access audit reflects feature flags and does not expose secrets
+PASS all new endpoints served and relational integrity passes
+READINESS HTTP 9/9 PASS
+
+(node:7728) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

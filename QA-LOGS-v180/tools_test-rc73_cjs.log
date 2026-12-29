@@ -1,0 +1,4 @@
+PASS missing and additional unlisted executable source rejected by preflight
+
+(node:12293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

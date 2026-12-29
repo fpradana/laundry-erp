@@ -1,0 +1,9 @@
+PASS machine state uses active batch only when readable
+PASS machine filters intersect outlet status kind and search
+PASS no invented ready status without batch permission
+PASS dashboard summarizes all machines and shows active load only
+PASS dashboard active details capped and missing load explicit
+PASS dashboard escapes machine names and handles empty dataset
+PASS account actions retain IDs and native disclosure
+RC14 UI 7/7 PASS (pure functions/markup; not browser)
+

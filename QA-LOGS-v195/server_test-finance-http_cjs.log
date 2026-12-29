@@ -1,0 +1,15 @@
+PASS employee creation, tenant isolation and validation
+PASS shift overlap and invalid checkout
+PASS attendance and payroll validation
+PASS payroll snapshot and posting once
+PASS cash shift and deposit not counted twice
+PASS production costing reads actual stock moves
+PASS supplier receipt creates payable and partial payment
+PASS completion recognizes revenue once and clears advances
+PASS manual journal blocks control accounts and balances
+PASS RBAC viewer, salary redaction, revoked replay
+PASS feature dependency and foreign keys
+11/11 finance HTTP scenarios passed
+
+(node:28580) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

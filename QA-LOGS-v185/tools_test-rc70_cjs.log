@@ -1,0 +1,7 @@
+PASS malformed and unexpected UAT rows fail closed
+PASS browser screenshot evidence presence and signature
+PASS allowlisted handover excludes database and unrelated files, never overwrites
+PASS stale source and skipped browser screenshot rejection
+
+(node:15703) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

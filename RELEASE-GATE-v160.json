@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0-rc.60",
+  "sourceFingerprint": "9aa73c22bffb54f6348b873740f32b7befcf964e2b16e88248d939540b43c603",
+  "automated": 56,
+  "expected": 56,
+  "browser": "FAIL",
+  "technicalGate": "BLOCKED",
+  "blockers": [
+    "UAT runner did not pass",
+    "Browser smoke not passed"
+  ],
+  "releaseApproved": false,
+  "manualOutstanding": [
+    "Visual and accessibility review",
+    "Windows installation and upgrade rehearsal",
+    "Security review and load test",
+    "Accounting and feature-scope acceptance",
+    "Pilot UAT with synthetic data"
+  ]
+}

@@ -1,0 +1,34 @@
+PASS employee creation retains operator role
+PASS reject unknown outlet
+PASS shift overlap rejected
+PASS end before start rejected
+PASS inactive employee cannot schedule
+PASS deactivation blocked by active shift
+PASS deactivation blocked by active assignment
+PASS attendance records minutes, late and overtime
+PASS checkout before checkin rejected
+PASS checkin after scheduled end rejected
+PASS duplicate check-in rejected
+PASS invalid checkout rejected
+PASS cancelled shift may be rescheduled
+PASS Jakarta month boundary assigned by start
+PASS payroll snapshot including overtime and commission
+PASS payroll open shift blocks draft
+PASS duplicate payroll blocked
+PASS deductions cannot exceed gross
+PASS invalid period rejected
+PASS approval detects changed attendance
+PASS payment requires approval
+PASS approval locks future attendance for period
+PASS payroll posts cash expense once
+PASS cancel draft allows replacement
+PASS cost actual materials and conserving allocation
+PASS unknown material cost blocked
+PASS missing materials needs explicit confirmation
+PASS unfinished batch blocked
+PASS duplicate costing blocked
+PASS cost final rejects changed consumption
+PASS final batch costing blocks further material postings
+PASS margin excludes tax and counts finalized cost only
+PASS productivity latest assignment only
+33/33 PASS workforce domain

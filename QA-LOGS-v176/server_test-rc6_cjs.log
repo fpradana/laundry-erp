@@ -1,0 +1,10 @@
+PASS archive gated by existing financial feature
+PASS WIB cutoff and stale reviewed digest rejected
+PASS archive persisted once and replay is idempotent
+PASS immutable archive and historical drift
+PASS archive isolation, viewer cannot post
+PASS segment thresholds tenant scoped, validated and owner-only
+RC6 HTTP 6/6 PASS
+
+(node:7771) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

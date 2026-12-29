@@ -1,0 +1,28 @@
+PASS balanced multi-line journal
+PASS reject unbalanced journal
+PASS reject both sides and unknown account
+PASS reject zero, fractional and negative money
+PASS manual posting to control account blocked
+PASS manual balanced opening and stable IDs
+PASS uncompleted order payment is advance, not revenue
+PASS completed partial order recognizes revenue and residual AR
+PASS tax separated from revenue
+PASS completion after cutoff does not recognize revenue early
+PASS refund reduces cash and advance, canceled order not recognized
+PASS wallet redeem never duplicates cash
+PASS deposit restoration and withdrawal net correctly
+PASS corporate invoice record not extra revenue or cash
+PASS legacy finished date flagged and expense method unclassified
+PASS PO receipt partial posts inventory/AP once
+PASS supplier partial payment and no overpayment
+PASS disabled payable and manual rejected
+PASS valued stock transfer conserves consolidated stock and transit
+PASS material consumption posts expense once
+PASS unknown valuation flagged, not invented
+PASS payroll expense source posted once
+PASS shift snapshot counts only new physical cash
+PASS balance sheet equation, trial balance and period reporting
+PASS WIB boundary
+25/25 PASS accounting domain
+PASS bank snapshot per outlet with variance and duplicate validation
+26/26 PASS final v0.35 accounting domain

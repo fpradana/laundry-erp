@@ -1,0 +1,5 @@
+PASS backup cannot write into reserved source sidecar names even when absent
+PASS source fingerprint rejects non-file launchers and symlinks (symlink check on non-Windows)
+
+(node:34738) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

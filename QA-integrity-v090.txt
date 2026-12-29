@@ -1,0 +1,4 @@
+Static demo diff: identical
+Schema tables: 58
+Full regression exit code: 0
+Browser smoke exit code: 1 (ERR_BLOCKED_BY_ADMINISTRATOR)

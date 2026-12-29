@@ -1,0 +1,428 @@
+
+> laundry-erp-local@0.60.0 test
+> node server/test-http.cjs && node server/test-commercial-http.cjs && node server/test-resources-http.cjs && node server/test-resource-upgrade.cjs && node server/test-migration.cjs && node server/test-upgrade.cjs && node server/test-finance-http.cjs && node server/test-finance-upgrade.cjs && node test-static.cjs
+
+(node:11646) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS health and auth required
+PASS bad credentials denied
+PASS login and distinct tenant identities
+PASS CSRF rejected
+PASS owner creates scoped branch
+PASS create customer and service
+PASS tenant B cannot access tenant A master
+PASS create scoped cashier and operator
+PASS non-owner admin and cross-outlet denied
+PASS price taken from catalog not client
+PASS idempotent retry and conflict
+PASS unknown customer and foreign service rejected
+PASS invalid quantity rejected
+PASS tenant isolation for order list and mutations
+PASS operator viewer cannot create or pay
+PASS overpayment rejected and no row persisted
+PASS partial payment and duplicate retry
+PASS stale version rejected
+PASS production role required
+PASS production lifecycle to QC
+PASS QC cannot be bypassed
+PASS failed QC requires reason and rewashes
+PASS passed QC and unpaid handover blocked
+PASS settlement and final handover
+PASS permission changes immediately revoke editor
+PASS feature enforcement on server
+PASS audit isolated and append only
+PASS deactivation revokes session
+PASS logout invalidates cookie
+PASS browser HTML and script served
+PASS persistence survives DB reopen
+31/31 HTTP integration scenarios passed
+(node:11653) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS master and commercial profile
+PASS discount tax computed server side
+PASS disabled discount rejected
+PASS topup retry and overdraft
+PASS wallet redemption atomically records payment
+PASS refund cannot exceed originating payment method
+PASS cancel sets zero balance and closes order
+PASS voucher validity and quota
+PASS cancel returns voucher quota
+PASS earn loyalty once when complete
+PASS redeem points and restore on cancellation
+PASS credit limit enforced before creation
+PASS credit order handover and invoice
+PASS invoice partial payment and idempotent allocation
+PASS invoice settlement awards points once and frees exposure
+PASS tenant isolation of commercial resources
+PASS feature flags protect active balances
+PASS non-owner feature permissions default deny and revoke replay
+PASS outlet isolation and global voucher privilege
+PASS database foreign keys and transaction consistency
+20/20 commercial HTTP scenarios passed
+(node:11660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS seed and machine creation
+PASS overload rollback and invalid stage
+PASS active batch locks machine and order
+PASS inventory creation and positive valuation
+PASS consume material once and reject insufficient stock
+PASS maintenance cannot start while batch active
+PASS finish wash and dry; completed batch cannot consume
+PASS maintenance blocks machine then releases
+PASS label and QC rewash
+PASS delivery locks direct handover and requires packed labels and payment
+PASS transfer conserves quantity and value while in transit
+PASS stock count conflict and valid posting
+PASS PO requires approval; partial receipt and exact valuation
+PASS tenant isolation and no resource data leaks
+PASS RBAC default deny, viewer cannot mutate, revoked replay blocked
+PASS feature dependencies and active workflow guard
+PASS foreign key and stock ledger reconciliation
+17/17 resource HTTP scenarios passed
+1/1 v0.50 schema upgrade scenario passed
+(node:11667) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS dry run identifies ambiguous customer outlet
+PASS ambiguous customer blocks apply
+PASS master imported atomically; financial history excluded
+PASS repeat import rejected
+4/4 migration scenarios passed
+(node:11674) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+1/1 v0.45 schema upgrade scenario passed: retained data and permissions, idempotent upgrade
+(node:11709) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11716) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS employee creation, tenant isolation and validation
+PASS shift overlap and invalid checkout
+PASS attendance and payroll validation
+PASS payroll snapshot and posting once
+PASS cash shift and deposit not counted twice
+PASS production costing reads actual stock moves
+PASS supplier receipt creates payable and partial payment
+PASS completion recognizes revenue once and clears advances
+PASS manual journal blocks control accounts and balances
+PASS RBAC viewer, salary redaction, revoked replay
+PASS feature dependency and foreign keys
+11/11 finance HTTP scenarios passed
+1/1 v0.55 schema upgrade scenario passed
+(node:11723) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS mixed kg and unit pricing
+PASS unique sequence
+PASS invalid quantity
+PASS fractional piece rejected
+PASS invalid customer
+PASS invalid outlet
+PASS expired due date
+PASS partial payment
+PASS overpayment rejected
+PASS negative payment rejected
+PASS unknown payment method rejected
+PASS ordered state transitions
+PASS handover blocked before paid
+PASS settlement then handover
+PASS completed order cannot advance
+PASS stock movement
+PASS negative stock blocked
+17/17 PASS
+PASS discount before tax
+PASS discount exceeds subtotal
+PASS invalid tax
+PASS fractional discount rejected
+PASS payment uses net total
+PASS edit cannot reduce below paid
+PASS edit preserves payments and snapshots
+PASS cancel with paid blocked
+PASS overrefund blocked
+PASS refund reason required
+PASS refund reduces net paid
+PASS full refund then cancel
+PASS cancelled order locked
+PASS processing order cannot edit or cancel
+PASS completed refund blocked
+32/32 PASS total
+PASS additive migration preserves original order
+PASS valid batch total and reservation
+PASS reject duplicate order
+PASS reject cross outlet
+PASS reject wrong stage
+PASS reject maintenance machine
+PASS reject overload without mutation
+PASS reject incorrect known weight
+PASS manual weight for piece items
+PASS machine reservation
+PASS order reservation across machines
+PASS manual advance blocked during batch
+PASS finish before start blocked
+PASS batch finish advances all orders once
+PASS planned cancel releases reservation
+PASS running cancellation blocked
+PASS changed order stage prevents partial completion
+PASS operator assignment
+PASS cross outlet operator rejected
+PASS unique numeric tags & Code39 bars
+PASS invalid barcode rejected
+PASS tag issue needs notes
+PASS tag issue resolution and packing
+PASS QC requires explicit pass
+PASS failed inspection requires note
+PASS failed inspection cannot bypass via new inspection
+PASS rewash returns to Cuci and allows new QC
+PASS unpacked label blocks QC and final handover
+PASS QC disabled permits basic workflow
+PASS pickup blocks advancement until proof
+PASS duplicate trip rejected
+PASS invalid trip stage rejected
+PASS invalid past schedule rejected
+PASS delivery requires full payment and completes order
+PASS delivery blocks unpacked label
+PASS cancel trip requires reason and releases hold
+36/36 PASS operations domain
+PASS migration preserves unknown values and old moves
+PASS new stock and opening ledger
+PASS duplicate SKU per outlet rejected
+PASS inconsistent SKU unit rejected
+PASS stock invalid precision rejected
+PASS weighted average stock issue
+PASS stock cannot go negative
+PASS unknown value remains unknown until valuation correction
+PASS zero stock has zero residual value
+PASS transfer draft no stock impact
+PASS transfer ship receive conservation
+PASS transfer double receive and cancel in transit rejected
+PASS transfer different item or outlet rejected
+PASS transfer rechecks current stock before ship
+PASS opname negative variance posts once
+PASS opname rejects stale snapshot
+PASS opname zero variance does not post movement
+PASS duplicate opname rejected
+PASS PO validation outlet and supplier
+PASS PO cannot receive before approval
+PASS PO partial then full receiving
+PASS PO invalid second line leaves all stock unchanged
+PASS PO receipt rounding totals exact
+PASS PO cannot cancel after partial receipt
+PASS batch materials post actual costs
+PASS material invalid second line does not mutate
+PASS material cross-outlet blocked
+PASS maintenance prevents active batch conflict
+PASS maintenance blocks production and restores on completion
+PASS maintenance duplicate and premature completion rejected
+30/30 PASS resource domain
+PASS profile update and duplicate phone protection
+PASS voucher applies before tax
+PASS voucher rejects manual stacking
+PASS voucher minimum enforced
+PASS voucher outlet enforced
+PASS voucher one use per customer
+PASS voucher quota enforced and cancellation releases quota
+PASS expired voucher blocked
+PASS voucher off blocks new usage and retains past orders
+PASS promotional order edit blocked
+PASS loyalty earns only after completion and payment
+PASS tier snapshotted
+PASS points reserve and release on cancellation
+PASS invalid point step blocked
+PASS topup and deposit payment cash counted once
+PASS wallet insufficient checkout no order created
+PASS wallet withdrawal and overdraft
+PASS deposit refund restores balance without cash
+PASS external refund cannot convert deposit to cash
+PASS credit approval and handover with unpaid balance
+PASS credit limit cross outlet
+PASS credit contract closure blocked with exposure
+PASS credit requires active contract
+PASS credit with deposit reduces exposure
+PASS invoice consolidation and partial allocation
+PASS invoice rejects duplicate orders and repeat billing
+PASS invoice rejects cross outlet
+PASS invoice cannot include active order
+PASS invoice overpayment rejected without mutation
+PASS invoice settlement frees credit limit
+PASS credit voucher stacking rejected
+PASS module off blocks deposit mutation
+32/32 PASS commercial domain
+PASS credit requires invoice module enabled
+PASS credit refund validated against limit
+PASS credit refund with sufficient limit permits cancellation
+35/35 PASS final commercial domain
+PASS employee creation retains operator role
+PASS reject unknown outlet
+PASS shift overlap rejected
+PASS end before start rejected
+PASS inactive employee cannot schedule
+PASS deactivation blocked by active shift
+PASS deactivation blocked by active assignment
+PASS attendance records minutes, late and overtime
+PASS checkout before checkin rejected
+PASS checkin after scheduled end rejected
+PASS duplicate check-in rejected
+PASS invalid checkout rejected
+PASS cancelled shift may be rescheduled
+PASS Jakarta month boundary assigned by start
+PASS payroll snapshot including overtime and commission
+PASS payroll open shift blocks draft
+PASS duplicate payroll blocked
+PASS deductions cannot exceed gross
+PASS invalid period rejected
+PASS approval detects changed attendance
+PASS payment requires approval
+PASS approval locks future attendance for period
+PASS payroll posts cash expense once
+PASS cancel draft allows replacement
+PASS cost actual materials and conserving allocation
+PASS unknown material cost blocked
+PASS missing materials needs explicit confirmation
+PASS unfinished batch blocked
+PASS duplicate costing blocked
+PASS cost final rejects changed consumption
+PASS final batch costing blocks further material postings
+PASS margin excludes tax and counts finalized cost only
+PASS productivity latest assignment only
+33/33 PASS workforce domain
+PASS balanced multi-line journal
+PASS reject unbalanced journal
+PASS reject both sides and unknown account
+PASS reject zero, fractional and negative money
+PASS manual posting to control account blocked
+PASS manual balanced opening and stable IDs
+PASS uncompleted order payment is advance, not revenue
+PASS completed partial order recognizes revenue and residual AR
+PASS tax separated from revenue
+PASS completion after cutoff does not recognize revenue early
+PASS refund reduces cash and advance, canceled order not recognized
+PASS wallet redeem never duplicates cash
+PASS deposit restoration and withdrawal net correctly
+PASS corporate invoice record not extra revenue or cash
+PASS legacy finished date flagged and expense method unclassified
+PASS PO receipt partial posts inventory/AP once
+PASS supplier partial payment and no overpayment
+PASS disabled payable and manual rejected
+PASS valued stock transfer conserves consolidated stock and transit
+PASS material consumption posts expense once
+PASS unknown valuation flagged, not invented
+PASS payroll expense source posted once
+PASS shift snapshot counts only new physical cash
+PASS balance sheet equation, trial balance and period reporting
+PASS WIB boundary
+25/25 PASS accounting domain
+PASS bank snapshot per outlet with variance and duplicate validation
+26/26 PASS final v0.35 accounting domain
+PASS role scope and scoped rows
+PASS owner controls configuration and region duplicates
+PASS franchise validates royalty and outlet link
+PASS royalty uses completed order dated in month, net before tax
+PASS user valid scope and owner locked
+PASS permission changes apply to scoped access
+PASS manifest cannot cross unauthorized source or same outlet
+PASS manifest requires designated hub and feature
+PASS manifest lifecycle and original order retained
+PASS hub cannot be converted while manifest open
+PASS draft manifest cancellation releases order, shipped cannot cancel
+PASS active pickup prevents dispatch
+PASS approval policy requires module and owner
+PASS request requires policy, correct outlet, eligible document
+PASS maker checker, duplicate request, exactly once apply
+PASS changed source requires reject and resubmit
+PASS apply failure leaves request pending
+PASS inactive requester cannot be deactivated while pending
+18/18 PASS enterprise domain
+PASS dashboard renders
+PASS render route dashboard
+PASS render route orders
+PASS render route production
+PASS render route batches
+PASS render route tags
+PASS render route quality
+PASS render route delivery
+PASS render route customers
+PASS render route loyalty
+PASS render route marketing
+PASS render route corporate
+PASS render route deposits
+PASS render route invoices
+PASS render route inventory
+PASS render route transfers
+PASS render route counts
+PASS render route materials
+PASS render route suppliers
+PASS render route procurement
+PASS render route assets
+PASS render route maintenance
+PASS render route employees
+PASS render route shifts
+PASS render route payroll
+PASS render route productivity
+PASS render route finance
+PASS render route accounting
+PASS render route payables
+PASS render route receivables
+PASS render route statements
+PASS render route cashshift
+PASS render route costing
+PASS render route reports
+PASS render route services
+PASS render route features
+PASS render route audit
+PASS render route settings
+PASS render route network
+PASS render route franchise
+PASS render route central
+PASS render route users
+PASS render route approvals
+PASS essential leaves core only
+PASS hidden deep link redirects
+PASS enable procurement dependencies
+PASS disable inventory cascades
+PASS core cannot be disabled
+PASS module data preserved across presets
+PASS flag configuration persisted
+PASS workflow advance persists
+PASS inactive workflow cannot advance
+PASS audit generated
+53/53 PASS (mock DOM; no browser visual validation)
+PASS order filters and pagination
+PASS dashboard replaces decorative hero
+PASS cancelled orders excluded from late count
+56/56 PASS total (mock DOM; no browser visual validation)
+PASS granular POS config persisted independently of module presets
+PASS granular config renders
+58/58 PASS final (mock DOM; no browser visual validation)
+PASS production list mode and SLA
+PASS fresh demo historical label and dispatch visible
+PASS active batch prevents disabling module and dependency
+PASS ops state survives feature toggle and persistence
+62/62 PASS final v0.15 (mock DOM; no browser visual validation)
+PASS inventory migration retains demo stock and unknown valuation
+PASS transfer locks dependency and persists stock conservation
+PASS PO route renders actual progress and legacy read-only
+PASS opname draft blocks module off
+PASS materials cost tracks unknown balance without inventing price
+PASS maintenance locks asset dependency
+68/68 PASS final v0.20 (mock DOM; no browser visual validation)
+PASS CRM search and segment workspace
+PASS voucher form fields and POS flags
+PASS deposit ledger cash report and feature lock
+PASS corporate billing UI, credit module lock and invoice consistency
+PASS old commercial registers remain readable and not activated
+73/73 PASS final v0.25 (mock DOM; no browser visual validation)
+PASS employee workspace search and existing data
+PASS shift workflow and feature dependency lock
+PASS payroll workflow and expense report integration
+PASS costing uses final batch and locks dependencies during draft
+PASS legacy payroll and shifts remain read-only
+78/78 PASS final v0.30 (mock DOM; no browser visual validation)
+PASS accounting journal and source exceptions render
+PASS financial statement tabs render and balance
+PASS AP payment appears in unified finance and locks until settled
+PASS cash shift prevents disabling accounting; closing persists
+82/82 PASS final v0.35 (mock DOM; no browser visual validation)
+PASS bank reconciliation renders snapshot
+83/83 PASS final v0.35 with bank snapshot (mock DOM; no browser visual validation)
+PASS network and franchise render configured master data
+PASS non-owner dashboard scoped and legacy route redirected
+PASS central order lock blocks legacy advance and feature toggle
+PASS policy integrates purchase action and feature lock
+87/87 PASS final v0.40 (mock DOM; no browser visual validation)

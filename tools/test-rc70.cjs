@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
+const {evaluate,suiteNames}=require('./release-gate.cjs'),{inventory}=require('./qa-evidence.cjs'),{collect}=require('./qa-handover.cjs'),{sourceFingerprint}=require('./source-fingerprint.cjs');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'laundry-rc70-')),run=path.join(dir,'run'),dest=path.join(dir,'handover');fs.mkdirSync(run);
+try{
+ const names=suiteNames(),fp=sourceFingerprint(),s={version:require('../package.json').version,sourceFingerprint:fp,finishedFingerprint:fp,status:'PASS_REQUESTED_CHECKS',steps:[...names.map(name=>({name,status:'PASS',exitCode:0})),{name:'browser',status:'PASS',exitCode:0}]};
+ for(const x of [null,{}, {name:'unknown',status:'PASS',exitCode:0}]){assert.equal(evaluate({...s,steps:[...s.steps,x]}).technicalGate,'BLOCKED')}
+ console.log('PASS malformed and unexpected UAT rows fail closed');
+ const write=()=>fs.writeFileSync(path.join(run,'summary.json'),JSON.stringify(s));write();for(const n of [...names,'browser'])fs.writeFileSync(path.join(run,n+'.log'),'synthetic log fixture');
+ assert.throws(()=>inventory(run),/requires screenshot/);fs.mkdirSync(path.join(run,'screenshots'));const image=path.join(run,'screenshots','01-dashboard.png');fs.writeFileSync(image,'not PNG');assert.throws(()=>inventory(run),/PNG signature/);fs.writeFileSync(image,Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=','base64'));assert.equal(inventory(run).screenshots.length,1);console.log('PASS browser screenshot evidence presence and signature');
+ fs.writeFileSync(path.join(run,'secret.sqlite'),'not evidence');fs.writeFileSync(path.join(run,'.env'),'not evidence');const r=collect(run,dest);assert.equal(r.logs,names.length+1);assert.equal(r.screenshots,1);assert.equal(r.assessment,'BLOCKED');assert.equal(r.releaseApproved,false);assert.equal(fs.existsSync(path.join(dest,'secret.sqlite')),false);assert.equal(fs.existsSync(path.join(dest,'.env')),false);assert.throws(()=>collect(run,dest),/already exists/);assert.throws(()=>collect(run,path.join(run,'nested')),/outside/);console.log('PASS allowlisted handover excludes database and unrelated files, never overwrites');
+ s.sourceFingerprint='old';write();assert.throws(()=>collect(run,path.join(dir,'stale')),/Stale/);s.sourceFingerprint=fp;s.steps.at(-1).status='NOT_RUN';write();assert.throws(()=>inventory(run),/Unexpected screenshots/);console.log('PASS stale source and skipped browser screenshot rejection');
+}finally{fs.rmSync(dir,{recursive:true,force:true})}

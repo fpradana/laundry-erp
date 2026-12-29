@@ -1,0 +1,323 @@
+{
+  "version": "1.0.0-rc.50",
+  "started": "2026-12-14T18:13:31.062Z",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceFingerprint": "29902ce2e10b2db1c24ac56e4c3721ecade0bfdb18412ea364d8254ad3c3322a",
+  "steps": [
+    {
+      "name": "server_test-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-commercial-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-resources-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-resource-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-migration_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-finance-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-finance-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-enterprise-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-enterprise-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-portal-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-portal-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "test-static_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-premium-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "web_test-premium_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-security-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-recovery_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-data-check_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-advanced-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-advanced-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-readiness-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-readiness-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-release-http_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-release-data_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "tools_test-release-gate_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc6_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "tools_test-demo-seed_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc6-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc11_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc11-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "web_test-rc14_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc20_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc20-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc24_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc24-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc28_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc28-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc33_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc33-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "web_test-rc33_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc36_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc36-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "web_test-rc36_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc39_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc42_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc42-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc45_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc45-upgrade_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc45-volume_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "server_test-rc50_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "web_test-rc50_cjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "browser",
+      "status": "NOT_RUN",
+      "reason": "Run with --browser after installing Playwright Chromium"
+    }
+  ],
+  "finishedFingerprint": "29902ce2e10b2db1c24ac56e4c3721ecade0bfdb18412ea364d8254ad3c3322a",
+  "finished": "2026-12-14T18:13:50.205Z",
+  "status": "PASS_REQUESTED_CHECKS"
+}
