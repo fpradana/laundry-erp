@@ -1,0 +1,6 @@
+# RC105 — scoped operational dashboard and financial reports
+Synthetic-only candidate. No schema migrations, new modules, payment mutations or financial posting policy changes.
+- CP16: dashboard summary server computes unique active manifests across authorized outlet endpoints, with exact completed gross and explicit rejection of unsafe JSON nominal totals. Legacy dashboard rows remain available with per-outlet participation counts. Financially restricted roles no longer execute gross aggregation. Filter scope and validation are enforced server-side.
+- CP17: live outlet filter and refresh for dashboard and source-projection reports, stage drilldown into bounded production board, localized account categories, responsive metric and report layout. Gross is not cash received; reports are not locked-ledger or verified bank balances. Financial reports are all-date projections; filtering does not make source ledger construction bounded.
+- CP18: 75 baseline automated suites and 24 additional synthetic rehearsal checks passed locally. New browser role/filter/viewport checks are in CI; hosted result is pending. RC104 final hosted run 52458739010 passed all four jobs.
+- Production BLOCKED; realDataAllowed:false; releaseApproved:false. Main unchanged.

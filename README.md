@@ -1,3 +1,7 @@
+# RC105 — scoped dashboard and financial reports
+
+See RELEASE-v205.md, CHANGELOG-v205.md, GAP-REGISTER-v205.md, ACCEPTANCE-v205.json and docs/engineering/RELEASE-ACCEPTANCE-RUNBOOK.md. Synthetic-only; production remains BLOCKED.
+
 # RC104 — focused production workspace
 
 See RELEASE-v204.md, CHANGELOG-v204.md, GAP-REGISTER-v204.md, ACCEPTANCE-v204.json and docs/engineering/RELEASE-ACCEPTANCE-RUNBOOK.md. Synthetic-only; production remains BLOCKED.

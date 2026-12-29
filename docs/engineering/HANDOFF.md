@@ -26,3 +26,8 @@ Repository: fpradana/laundry-erp (public as explicitly approved by founder). Bra
 - CP13: RC104 bounded production board endpoint reuses orderPage, one coherent read; six active lanes with 20 rows each, focused stage 20-row offset pages, earliest due first. Complete/cancelled accessible explicitly. Scope/redaction/search/validation/revocation and exact paging 3/3 PASS.
 - CP14: production view now consumes bounded endpoint, focused stage full width, compact summary, live status, refresh and clear handover action. Added browser role workflow and responsive geometry checks; hosted verification pending.
 - CP15: local full regression and prior extra rehearsals rerun, new source manifest and candidate CI; no schema change or automatic promotion. All seven human gates remain pending. Main untouched.
+
+- RC104 final hosted run 52458739010 all four jobs PASS; see evidence/RC104-GITHUB-20261229.md.
+- CP16: unique server-side manifest KPI, exact completed gross, permission-based gross query skip, validated scoped dashboard-summary API. Legacy dashboard preserved.
+- CP17: dashboard outlet filter/refresh, stage drilldown, scoped all-date report and localized account categories, responsive layout. No new financial posting policy.
+- CP18: RC105 baseline 75/75 plus 24 additional synthetic checks PASS locally. Browser scope/viewport tests submitted to CI; fresh hosted results pending. Source-projection report construction remains unbounded. Seven human gates unresolved, no merge/deploy.

@@ -115,3 +115,11 @@ body{color:var(--ink)}p,.muted,.subtle,.footer-note{color:var(--muted)}
   .production-focused104 .lane-scroll11{grid-template-columns:minmax(0,1fr)}
   .production-focused104 .job-card .actions button{flex:1}
 }
+/* RC105 dashboard and financial reporting: responsive, scoped workspaces. */
+.dashboard-metrics105{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px}
+.dashboard-metrics105 .metric{min-width:0}.dashboard-metrics105 .metric strong{overflow-wrap:anywhere;font-size:clamp(17px,2vw,25px)}
+button.stage-chip106{text-align:left;min-width:0;min-height:80px;justify-items:start;white-space:normal}
+button.stage-chip106:hover,button.stage-chip106:focus-visible{border-color:#2457d6;background:#e6eeff}
+.finance-report105 .finance33-title .eyebrow{display:none}
+.finance-report105 .finance33-cash>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.dashboard-metrics105{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-filter14{align-items:stretch;flex-wrap:wrap}.dashboard-filter14 label{min-width:0;flex:1 1 100%}.dashboard-filter14 button{min-height:44px}.finance-report105 .finance33-cash>div{grid-template-columns:1fr}.finance-report105 .finance33-metrics .card{padding:10px;gap:4px}}

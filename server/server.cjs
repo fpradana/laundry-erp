@@ -74,7 +74,7 @@ if(m==='GET'&&p.startsWith('/api/advanced/')){const data=A.read(u,p);if(data!==u
 if(m==='GET'&&p.startsWith('/api/commercial/')){const data=C.read(u,p);if(data!==undefined)return send(data)}
 if(m==='GET'&&p.startsWith('/api/resources/')){const data=R.read(u,p);if(data!==undefined)return send(data)}
 if(m==='GET'&&p.startsWith('/api/finance/')){const data=F.read(u,p,url.searchParams);if(data!==undefined)return send(data)}
-if(m==='GET'&&p.startsWith('/api/enterprise/')){const data=E.read(u,p);if(data!==undefined)return send(data)}
+if(m==='GET'&&p.startsWith('/api/enterprise/')){const data=E.read(u,p,url.searchParams);if(data!==undefined)return send(data)}
 if(m==='GET'&&p.startsWith('/api/staff-portal/')){const data=P.read(u,p);if(data!==undefined)return send(data)}
 if(m!=='POST')fail(404,'Endpoint tidak ditemukan');
 // Acquire write lock before authorization and replay; another process may have revoked the session or permissions.
