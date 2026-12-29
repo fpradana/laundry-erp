@@ -1,3 +1,7 @@
+# RC103 — coherent reads and exact financial aggregates
+
+See RELEASE-v203.md, CHANGELOG-v203.md, GAP-REGISTER-v203.md, ACCEPTANCE-v203.json and docs/engineering/RELEASE-ACCEPTANCE-RUNBOOK.md. Synthetic-only; production remains BLOCKED.
+
 # RC102 — bounded receivables and cross-platform candidate
 
 See RELEASE-v202.md, CHANGELOG-v202.md, GAP-REGISTER-v202.md and ACCEPTANCE-v202.json. Synthetic-only; production remains BLOCKED.

@@ -30,6 +30,10 @@ jobs:
         run: node qa/financial-concurrency-recovery.cjs
       - name: Paginated receivables scope and volume
         run: node qa/receivables-pagination.cjs
+      - name: Snapshot consistency and exact financial aggregates
+        run: node qa/read-snapshot-and-finance.cjs
+      - name: Mixed outlet operational workload and restore
+        run: node qa/mixed-outlet-workload.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

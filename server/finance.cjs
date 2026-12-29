@@ -12,7 +12,23 @@ for(const [table,refund] of [['payments',false],['refunds',true]])for(const p of
 for(const w of select(t,'wallet_entries'))if(['topup','withdraw'].includes(w.kind)){const m=money(w.method);add('wallet:'+w.id,cm.get(w.customer).outlet,w.at,'Mutasi deposit',w.amount>0?m:'wallet',w.amount>0?'wallet':m,Math.abs(w.amount))}
 const posting={'receipt':['inventory','ap'],'consume':['materials','inventory'],'transfer-out':['transit','inventory'],'transfer-in':['inventory','transit'],'adjust-in':['inventory','capital'],'adjust-out':['stockloss','inventory'],'count-in':['inventory','stockloss'],'count-out':['stockloss','inventory']};for(const s of select(t,'stock_moves')){const a=posting[s.kind];if(a)add('stock:'+s.id,s.outlet,s.at,s.kind,...a,Math.abs(s.value));else exceptions.push({outlet:s.outlet,id:s.id,reason:'Jenis mutasi belum dipetakan'})}
 for(const p of select(t,'supplier_payments'))add('supplier:'+p.id,p.outlet,p.at,'Pembayaran pemasok','ap',money(p.method),p.amount);for(const p of select(t,'payroll_runs'))if(p.status==='paid')add('payroll:'+p.id,p.outlet,p.paid_at,'Payroll (net)','payroll',money(p.method),p.net);for(const j of select(t,'manual_journals'))add('manual:'+j.id,j.outlet,j.at,j.description,j.debit,j.credit,j.amount);return {entries:entries.sort((a,b)=>a.at.localeCompare(b.at)||a.id.localeCompare(b.id)),exceptions}}
-function balances(entries){const sums=Object.fromEntries(Object.keys(accounts).map(k=>[k,{debit:0,credit:0}]));for(const j of entries){sums[j.debit].debit+=j.amount;sums[j.credit].credit+=j.amount}const totals={asset:0,liability:0,equity:0,income:0,expense:0};const lines=Object.entries(accounts).map(([code,[name,type]])=>{const {debit,credit}=sums[code],balance=['asset','expense'].includes(type)?debit-credit:credit-debit;totals[type]+=balance;return {code,name,type,debit,credit,balance}});return {lines,...totals,profit:totals.income-totals.expense,difference:totals.asset-totals.liability-totals.equity-totals.income+totals.expense}}
+// Aggregate exactly before converting to JSON numbers. Never display rounded IDR totals.
+function balances(entries){
+  const max=BigInt(Number.MAX_SAFE_INTEGER);
+  const safe=n=>{must(n>=-max&&n<=max,'Laporan melebihi batas nominal aman',409);return Number(n)};
+  const sums=Object.fromEntries(Object.keys(accounts).map(k=>[k,{debit:0n,credit:0n}]));
+  for(const j of entries){
+    must(Number.isSafeInteger(j.amount)&&j.amount>=0,'Jurnal sumber tidak valid',409);
+    sums[j.debit].debit+=BigInt(j.amount);sums[j.credit].credit+=BigInt(j.amount);
+  }
+  const totals={asset:0n,liability:0n,equity:0n,income:0n,expense:0n};
+  const lines=Object.entries(accounts).map(([code,[name,type]])=>{
+    const {debit,credit}=sums[code],balance=['asset','expense'].includes(type)?debit-credit:credit-debit;
+    totals[type]+=balance;return {code,name,type,debit:safe(debit),credit:safe(credit),balance:safe(balance)};
+  });
+  const {asset,liability,equity,income,expense}=totals;
+  return {lines,...Object.fromEntries(Object.entries(totals).map(([k,v])=>[k,safe(v)])),profit:safe(income-expense),difference:safe(asset-liability-equity-income+expense)};
+}
 // Shared calculation: scoped, completed orders with positive outstanding balance.
 function receivables(u,page){
   const restriction=u.role==='Owner'?'':' AND EXISTS(SELECT 1 FROM user_outlets a WHERE a.tenant=o.tenant AND a.outlet=o.outlet AND a.user_id=?)';

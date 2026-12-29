@@ -1,4 +1,4 @@
-# Laundry ERP — CP01–CP09 candidate handoff | 29 December 2026
+# Laundry ERP — CP01–CP12 candidate handoff | 29 December 2026
 Repository: fpradana/laundry-erp (public as explicitly approved by founder). Branch: work/cp01-cp03-release-foundation. Main baseline 9cd880f88e92255a93079fba116ddb9ad26a8c2b. RC100 original snapshot preserved on main; RC101 source fingerprint is new.
 - CP01: exact 1,145-file RC100 import, verified 1,144 manifest entries; shared Universal AI Kit seven files + supporting docs/license hashes match. Added contract and GitHub Actions synthetic regression/browser workflow. Not deployed.
 - CP02: PRD, six-checkpoint roadmap and prioritized risk register; scope proposed, not pilot authorization.
@@ -15,3 +15,9 @@ Repository: fpradana/laundry-erp (public as explicitly approved by founder). Bra
 - CP08: web consumes bounded API and uses server search/paging; fixed newest-first, live pages not a snapshot. Browser task and viewport check added, pending RC102 CI.
 - CP09: Windows virtual preflight/migration/recovery/upgrade-copy job added as package prerequisite. Local equivalent copy rehearsal PASS on Linux; not Windows evidence. RC101 all three jobs PASS, see RC101-GITHUB-20261229.md. RC102 local 75+6+4+3 checks PASS; manifest and remote CI still to verify. All seven human gates unresolved; no production deployment.
 - CP09a: first RC102 Windows job 162275631417 (run 52456718513) failed exact preflight at .agents/skills/anti-slop/SKILL.md, consistent with Windows checkout newline conversion. Added .gitattributes disabling text conversion for byte-exact archive/checkout; no runtime-source change or new fingerprint. Rebuilt candidate manifest and reran full CI. Actual Windows migration/recovery still pending.
+
+- RC102 final hosted run 52456852518 all four jobs PASS, verified at commit 2753188dcb6fd2b09697d154e9f3417006c8c156; historical evidence in RC102-GITHUB-20261229.md.
+- CP10: deterministic two-connection interleaving reproduced RC102 mixed order version and newer payment; RC103 authenticated GETs now use a single read snapshot, released even on denial.
+- CP11: BigInt report aggregation, explicit 409 if JSON result cannot be represented safely. Source entries unchanged. Three combined regression checks pass.
+- CP12: four outlet lanes on two processes, 120 real synthetic HTTP intake orders, 96 completed/24 active, 216 payment rows / IDR 2160000, exact reports, source audit, verified restore. 252 read and 1032 write timed requests, including expected negatives/replays, local p95 26.2/23.98 ms. No SLA or sustained capacity claim.
+- RC103 local 75+6+4+3+3+2 checks PASS. Added CI checks and human acceptance runbook; fresh hosted results pending. All seven human gates remain pending. No merge/deploy.
