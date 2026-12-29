@@ -1,3 +1,7 @@
+# RC104 — focused production workspace
+
+See RELEASE-v204.md, CHANGELOG-v204.md, GAP-REGISTER-v204.md, ACCEPTANCE-v204.json and docs/engineering/RELEASE-ACCEPTANCE-RUNBOOK.md. Synthetic-only; production remains BLOCKED.
+
 # RC103 — coherent reads and exact financial aggregates
 
 See RELEASE-v203.md, CHANGELOG-v203.md, GAP-REGISTER-v203.md, ACCEPTANCE-v203.json and docs/engineering/RELEASE-ACCEPTANCE-RUNBOOK.md. Synthetic-only; production remains BLOCKED.

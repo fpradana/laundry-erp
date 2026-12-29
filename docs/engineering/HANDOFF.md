@@ -1,4 +1,4 @@
-# Laundry ERP — CP01–CP12 candidate handoff | 29 December 2026
+# Laundry ERP — CP01–CP15 candidate handoff | 29 December 2026
 Repository: fpradana/laundry-erp (public as explicitly approved by founder). Branch: work/cp01-cp03-release-foundation. Main baseline 9cd880f88e92255a93079fba116ddb9ad26a8c2b. RC100 original snapshot preserved on main; RC101 source fingerprint is new.
 - CP01: exact 1,145-file RC100 import, verified 1,144 manifest entries; shared Universal AI Kit seven files + supporting docs/license hashes match. Added contract and GitHub Actions synthetic regression/browser workflow. Not deployed.
 - CP02: PRD, six-checkpoint roadmap and prioritized risk register; scope proposed, not pilot authorization.
@@ -21,3 +21,8 @@ Repository: fpradana/laundry-erp (public as explicitly approved by founder). Bra
 - CP11: BigInt report aggregation, explicit 409 if JSON result cannot be represented safely. Source entries unchanged. Three combined regression checks pass.
 - CP12: four outlet lanes on two processes, 120 real synthetic HTTP intake orders, 96 completed/24 active, 216 payment rows / IDR 2160000, exact reports, source audit, verified restore. 252 read and 1032 write timed requests, including expected negatives/replays, local p95 26.2/23.98 ms. No SLA or sustained capacity claim.
 - RC103 local 75+6+4+3+3+2 checks PASS. Added CI checks and human acceptance runbook; fresh hosted results pending. All seven human gates remain pending. No merge/deploy.
+
+- RC103 final hosted run 52457603500 all four jobs PASS. Actual browser artifact 18117259911 inspected (production/dashboard/finance); see RC103-VISUAL-REVIEW-20261229.md.
+- CP13: RC104 bounded production board endpoint reuses orderPage, one coherent read; six active lanes with 20 rows each, focused stage 20-row offset pages, earliest due first. Complete/cancelled accessible explicitly. Scope/redaction/search/validation/revocation and exact paging 3/3 PASS.
+- CP14: production view now consumes bounded endpoint, focused stage full width, compact summary, live status, refresh and clear handover action. Added browser role workflow and responsive geometry checks; hosted verification pending.
+- CP15: local full regression and prior extra rehearsals rerun, new source manifest and candidate CI; no schema change or automatic promotion. All seven human gates remain pending. Main untouched.

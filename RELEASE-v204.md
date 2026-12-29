@@ -1,0 +1,6 @@
+# RC104 — focused and bounded production workspace
+Synthetic-only candidate. No schema, accounting, state-transition or permission policy changes.
+- CP13: GET /api/orders/board shares the existing server-authorized order page query and RC103 read snapshot. Default six active lanes, 20 rows per lane (at most 120 rows total), due ascending, exact total counts. Explicit stage gives one 20-row page and offset navigation, including completed/cancelled history. Outlet, search, late filter, financial redaction and existing role checks preserved. Legacy orders endpoints unchanged.
+- CP14: production workspace uses server pagination rather than full order history. Six active lanes at desktop width; focused stage fills the workspace, with status, search/filter, next/previous, empty/error/retry and refresh. Handheld compact metrics and larger job action controls. Existing QC and handover mutation paths reused; no new financial disclosure. Owner/Operator/Kasir browser task checks added; visual approval remains pending.
+- CP15: refresh release evidence, manifest, human acceptance runbook reference and CI. RC103 all four jobs passed at commit cc1469fdeea54cd91f42a8b45c56d7fd76574710. RC104 hosted jobs pending.
+- Production BLOCKED; realDataAllowed:false; releaseApproved:false. Main unchanged.

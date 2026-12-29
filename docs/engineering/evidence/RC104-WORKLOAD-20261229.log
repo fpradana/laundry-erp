@@ -1,0 +1,4 @@
+PASS 120 HTTP orders, 96 completed, 24 active, 216 exact payments, four outlets, two tenant reports and source audit
+PASS mixed-workload verified restore copy
+RC103_WORKLOAD {"orders":120,"completed":96,"active":24,"tenants":2,"outlets":4,"processes":2,"lanes":4,"payments":216,"amount":2160000,"durationMs":3462,"reads":{"requests":252,"p50Ms":7.29,"p95Ms":30.97,"maxMs":66.1},"writes":{"requests":1032,"p50Ms":8.6,"p95Ms":28.33,"maxMs":84.95},"node":"v24.24.0","platform":"linux"}
+MIXED OUTLET WORKLOAD 2/2 PASS

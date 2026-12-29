@@ -34,6 +34,8 @@ jobs:
         run: node qa/read-snapshot-and-finance.cjs
       - name: Mixed outlet operational workload and restore
         run: node qa/mixed-outlet-workload.cjs
+      - name: Bounded production board scope and pagination
+        run: node qa/production-board.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -64,6 +66,8 @@ jobs:
         run: python qa/pos-responsive.py
       - name: Receivables paging, search and responsive acceptance
         run: python qa/receivables-responsive.py
+      - name: Production board owner operator cashier viewport and task checks
+        run: python qa/production-responsive.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
