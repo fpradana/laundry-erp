@@ -26,6 +26,8 @@ jobs:
         run: node tools/uat.cjs
       - name: Core pilot rehearsal
         run: node qa/core-pilot-http.cjs
+      - name: Cross-process payment and recovery rehearsal
+        run: node qa/financial-concurrency-recovery.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

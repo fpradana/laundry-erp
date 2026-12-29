@@ -1,0 +1,5 @@
+PASS 24 concurrent intake orders and unique receipts across two server processes
+PASS 24 same-key cross-process replays, 24 distinct-key stale races, 24 cross-tenant denials, 24 concurrent reads
+PASS exact 48 payment rows / IDR 480000, unaffected second tenant, source audit
+PASS verified recovery copy, exact sums, session revocation and unchanged source
+FINANCIAL CONCURRENCY & RECOVERY 4/4 PASS
