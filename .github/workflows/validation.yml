@@ -54,6 +54,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Source-bound automated and browser evidence
         run: node tools/uat.cjs --browser --handover
+      - name: Cashier responsive acceptance (360–1440px)
+        run: python qa/pos-responsive.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -61,3 +63,29 @@ jobs:
           path: uat-results/
           retention-days: 7
           if-no-files-found: warn
+  package:
+    runs-on: ubuntu-24.04
+    needs: [automated, browser]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Package candidate and verify extracted archive
+        run: |
+          mkdir -p dist extracted
+          version=$(node -p "require('./package.json').version")
+          name="Laundry_ERP_${version}.zip"
+          git archive --format=zip --prefix=laundry-erp/ HEAD > "dist/$name"
+          unzip -t "dist/$name"
+          unzip -q "dist/$name" -d extracted
+          (cd extracted/laundry-erp && node tools/preflight.cjs --manifest)
+          (cd dist && sha256sum "$name" > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-package-${{ github.sha }}
+          path: dist/
+          retention-days: 7

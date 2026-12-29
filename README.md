@@ -1,3 +1,7 @@
+# RC101 — cashier responsive candidate
+
+See RELEASE-v201.md, CHANGELOG-v201.md, GAP-REGISTER-v201.md and ACCEPTANCE-v201.json. Synthetic-only; production remains BLOCKED.
+
 # RC100 — internal validation baseline
 
 See RELEASE-v200.md, CHANGELOG-v200.md and GAP-REGISTER-v200.md. New SQL-scoped receivables, reserved-sidecar recovery guard, and source fingerprint checks. Browser and human acceptance still required.
