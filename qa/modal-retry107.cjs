@@ -1,0 +1,32 @@
+'use strict';
+// Independent VM checks of the actual browser functions (never infer successful writes from UI state).
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../web/app.js'),'utf8');
+(async()=>{
+ let response,failure;
+ const requests=[],apiContext=vm.createContext({fetch:async(url,opts)=>{requests.push(opts);if(failure)throw Error('transport');return response},me:{user:{csrf:'synthetic'}},crypto:{randomUUID:()=> 'random-key'}});
+ vm.runInContext(source.slice(source.indexOf('async function api('),source.indexOf('function error(')),apiContext);
+ failure=true;await assert.rejects(vm.runInContext("api('orders',{}, {key:'retry-key'})",apiContext),e=>e.uncertain===true&&e.retryKey==='retry-key');
+ await assert.rejects(vm.runInContext("api('me')",apiContext),e=>e.uncertain===false);
+ failure=false;response={ok:false,status:503,json:async()=>({error:'Unavailable'})};await assert.rejects(vm.runInContext("api('orders',{}, {key:'retry-key'})",apiContext),e=>e.uncertain&&e.status===503);
+ response={ok:false,status:400,json:async()=>({error:'Denied'})};await assert.rejects(vm.runInContext("api('orders',{}, {key:'retry-key'})",apiContext),e=>!e.uncertain&&e.message==='Denied');
+ response={ok:true,status:200,json:async()=>{throw Error('broken')}};await assert.rejects(vm.runInContext("api('orders',{}, {key:'retry-key'})",apiContext),e=>e.uncertain);
+ response={ok:true,status:200,json:async()=>({id:'one'})};assert.equal((await vm.runInContext("api('orders',{}, {key:'retry-key'})",apiContext)).id,'one');assert.equal(requests.at(-1).headers['Idempotency-Key'],'retry-key');
+ console.log('PASS distinguish ambiguous POST response from definite validation rejection and GET transport errors');
+ let value='1',counter=0,toast='Previous success',closed=0,rendered=0,mode='lost',refresh=true,requests2=[];
+ const controls={'.primary':{},'#close':{},'.error':{setAttribute(){},focus(){}}};
+ const form={dataset:{},isConnected:true,querySelector:k=>controls[k],setAttribute(){},removeAttribute(){}};
+ const dialog={open:false,classList:{remove(){}},setAttribute(){},showModal(){this.open=true},querySelector:()=>form,contains:()=>dialog.open,close(){closed++;this.open=false}};
+ const ctx=vm.createContext({dialog,me:{user:{id:'synthetic',csrf:'session'}},document:{querySelector:()=>toast?{remove(){toast=''}}:null},prepareForm80(){},crypto:{randomUUID:()=> 'key-'+(++counter)},FormData:class{*[Symbol.iterator](){yield ['amount',value]}},error(el,msg){el.textContent=msg},render:async()=>{rendered++;return refresh},toast80:msg=>{toast=msg},save:async(fd,f,key)=>{requests2.push({value,key});if(mode==='lost')throw Object.assign(Error('lost'),{uncertain:true,retryKey:key});if(mode==='nonretry')throw Object.assign(Error('lost'),{uncertain:true,retryKey:null});if(mode==='denied')throw Error('Denied')}});
+ vm.runInContext(source.slice(source.indexOf('function modal('),source.indexOf('function createCustomer(')),ctx);
+ const open=()=>vm.runInContext("modal('Test','',save)",ctx),submit=()=>form.onsubmit({preventDefault(){}});
+ open();assert.equal(toast,'');await submit();assert.match(controls['.error'].textContent,/belum pasti/);assert.equal(closed,0);assert.equal(toast,'');
+ value='2';await submit();assert.equal(requests2.length,1);assert.match(controls['.error'].textContent,/Kembalikan isian/);
+ value='1';mode='ok';await submit();assert.equal(requests2.length,2);assert.equal(requests2[0].key,requests2[1].key);assert.equal(closed,1);assert.equal(rendered,1);assert.match(toast,/tersimpan/);
+ console.log('PASS unknown result blocks changed data and retries identical payload with the same key; confirmed save only once');
+ open();mode='nonretry';await submit();const n=requests2.length;await submit();assert.equal(requests2.length,n);assert.equal(toast,'');dialog.close();
+ open();mode='denied';await submit();assert.equal(controls['.error'].textContent,'Denied');assert.equal(toast,'');dialog.close();
+ open();mode='ok';refresh=false;await submit();assert.match(toast,/tersimpan.*Muat ulang/);
+ console.log('PASS unkeyed ambiguous action blocked, rejection clears success feedback, confirmed save with failed refresh distinguished');
+ console.log('MODAL RETRY 3/3 PASS');
+})().catch(e=>{console.error(e);process.exitCode=1});

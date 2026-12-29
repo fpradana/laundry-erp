@@ -1,3 +1,7 @@
+# RC107 — transaction feedback and synthetic release freeze
+
+See RELEASE-v207.md, CHANGELOG-v207.md, GAP-REGISTER-v207.md, ACCEPTANCE-v207.json and docs/engineering/RC107-FREEZE-MATRIX.md. Synthetic-only; production remains BLOCKED.
+
 # RC106 — scoped financial projection and handover
 
 See RELEASE-v206.md, CHANGELOG-v206.md, GAP-REGISTER-v206.md, ACCEPTANCE-v206.json and docs/engineering/RELEASE-ACCEPTANCE-RUNBOOK.md. Synthetic-only; production remains BLOCKED.
